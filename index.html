@@ -4,6 +4,50 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bianca Study Progress 🍓</title>
+  /* FKG UI DREAM CORNER */
+.fkg-banner{
+  display:flex;align-items:center;gap:16px;
+  background:#fff8dc;border:1px solid #e8d58b;
+  border-radius:20px;padding:17px;margin:0 0 18px;
+  box-shadow:var(--shadow);
+}
+.fkg-mark{
+  min-width:76px;height:76px;background:#f4d35e;
+  color:#29291f;border:2px solid #29291f;
+  border-bottom:6px solid #718c55;
+  display:grid;place-items:center;border-radius:12px;
+  font-family:'Quicksand';font-size:22px;font-weight:900;
+}
+.fkg-banner h3{margin:0 0 4px;color:#51451d;font-family:'Quicksand'}
+.fkg-banner p{margin:0;color:#776c48;font-size:12px;line-height:1.5}
+.dental-stickers{font-size:24px;margin-left:auto;white-space:nowrap}
+.material-progress{font-size:12px;color:var(--muted);margin:10px 0}
+.topic-item{
+  padding:12px;margin:9px 0;border:1px dashed var(--border);
+  border-radius:13px;background:#fffefa;
+}
+.topic-item b{display:block;font-size:13px;margin-bottom:8px}
+.topic-checks{display:flex;gap:12px;flex-wrap:wrap}
+.topic-checks label{font-size:11px;font-weight:700;color:var(--muted)}
+.topic-checks input{accent-color:var(--matcha)}
+.topic-done{border-color:var(--matcha);background:#f3f7ed}
+.score-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+}
+.score-box{background:#fffefa;border:1px dashed var(--border);padding:10px;border-radius:13px}
+.score-box label{display:block}
+.average-box{
+  margin-top:15px;padding:17px;border-radius:17px;
+  background:var(--lightgreen);border:2px dashed var(--matcha);
+  text-align:center;
+}
+.average-box strong{
+  display:block;font:900 30px 'Quicksand';color:var(--deep);
+}
+@media(max-width:520px){
+  .score-grid{grid-template-columns:1fr}
+  .dental-stickers{font-size:18px}
+}
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&family=Quicksand:wght@500;600;700&display=swap');
 
@@ -165,6 +209,16 @@ th{color:#657957}
   <div class="date-chip" id="todayDate">🌷 Loading date...</div>
 </header>
 
+  <div class="fkg-banner">
+  <div class="fkg-mark">FKG<br>UI</div>
+  <div>
+    <h3>Future Dentist Corner 🦷</h3>
+    <p>One little step closer to your dream.
+    Belajar hari ini, bertumbuh untuk masa depan!</p>
+    <p><b>Fakultas Kedokteran Gigi · Universitas Indonesia</b></p>
+  </div>
+  <div class="dental-stickers">🦷 ✨ 🪥</div>
+</div>
 <div class="layout">
 <aside class="sidebar">
   <div class="side-label">MY LITTLE WORLD</div>
@@ -466,28 +520,172 @@ function newQuote(){$('quoteText').textContent=quotes[Math.floor(Math.random()*q
 renderHome();
 
 /* MATERIALS */
+/* MATERIALS */
 const materials={
- PU:['Penalaran induktif','Penalaran deduktif','Analisis argumen','Penalaran kuantitatif','Pola dan hubungan','Logika dasar'],
- PPU:['Ide pokok dan gagasan utama','Makna kata dan istilah','Hubungan antar kalimat','Simpulan bacaan','Informasi tersurat dan tersirat'],
- PBM:['Kalimat efektif','Ejaan dan tanda baca','Kepaduan paragraf','Kata baku dan tidak baku','Perbaikan kalimat','Penulisan paragraf'],
- PK:['Operasi bilangan','Perbandingan dan rasio','Aljabar','Persamaan dan pertidaksamaan','Statistika dasar','Peluang'],
- SAINTEK:['Biologi: sel dan sistem organ','Fisika: gerak dan gaya','Kimia: atom dan ikatan','Matematika dasar','Ekologi dan lingkungan','Energi dan perubahan'],
- SOSHUM:['Sejarah Indonesia','Geografi dan lingkungan','Ekonomi dasar','Sosiologi','Interaksi sosial','Perubahan masyarakat'],
- LBE:['Main idea','Vocabulary in context','Inference','Reference words','Text structure','Author’s purpose'],
- PM:['Pola bilangan','Aritmetika','Aljabar','Geometri','Data dan peluang','Perbandingan']
+ PU:[
+  'Penalaran induktif','Penalaran deduktif','Analisis argumen',
+  'Menarik kesimpulan','Pola hubungan','Logika dasar',
+  'Silogisme','Analogi','Evaluasi argumen',
+  'Penalaran sebab-akibat','Identifikasi asumsi','Interpretasi informasi'
+ ],
+ PPU:[
+  'Ide pokok dan gagasan utama','Makna kata dan istilah',
+  'Hubungan antarkalimat','Simpulan bacaan',
+  'Informasi tersurat dan tersirat','Sinonim dan antonim',
+  'Konteks penggunaan kata','Kalimat utama dan penjelas',
+  'Tujuan penulis','Makna ungkapan','Kesesuaian informasi'
+ ],
+ PBM:[
+  'Kalimat efektif','Ejaan dan tanda baca','Kepaduan paragraf',
+  'Kata baku dan tidak baku','Perbaikan kalimat',
+  'Penulisan paragraf','Konjungsi','Kalimat tidak efektif',
+  'Kata rujukan','Urutan kalimat','Penggunaan imbuhan',
+  'Penyuntingan teks'
+ ],
+ PK:[
+  'Operasi bilangan','Perbandingan dan rasio','Aljabar',
+  'Persamaan linear','Pertidaksamaan','Pangkat dan akar',
+  'Pecahan dan persen','Barisan dan deret',
+  'Statistika dasar','Peluang','Geometri dasar',
+  'Sistem persamaan','Nilai mutlak','Fungsi dan grafik'
+ ],
+ SAINTEK:[
+  'Biologi: sel dan organel','Biologi: genetika',
+  'Biologi: sistem organ manusia','Biologi: ekosistem',
+  'Biologi: evolusi','Fisika: gerak dan gaya',
+  'Fisika: usaha dan energi','Fisika: listrik',
+  'Fisika: gelombang','Kimia: struktur atom',
+  'Kimia: ikatan kimia','Kimia: stoikiometri',
+  'Kimia: asam dan basa','Kimia: larutan'
+ ],
+ SOSHUM:[
+  'Sejarah Indonesia','Sejarah dunia','Geografi fisik',
+  'Geografi manusia','Peta dan pemetaan','Ekonomi dasar',
+  'Permintaan dan penawaran','Inflasi dan kebijakan ekonomi',
+  'Sosiologi dasar','Interaksi sosial','Perubahan sosial',
+  'Lembaga sosial','Globalisasi','Konflik dan integrasi'
+ ],
+ LBE:[
+  'Main idea','Vocabulary in context','Inference',
+  'Reference words','Text structure','Author’s purpose',
+  'Specific information','Explicit information',
+  'Implicit information','Tone and attitude',
+  'Conclusion','Paraphrasing'
+ ],
+ PM:[
+  'Pola bilangan','Aritmetika','Aljabar',
+  'Geometri','Data dan peluang','Perbandingan',
+  'Persamaan dan fungsi','Statistika',
+  'Interpretasi grafik','Persentase',
+  'Pemodelan matematika','Penalaran kuantitatif',
+  'Pengukuran','Kombinatorika dasar'
+ ]
 };
+
 const subjectNames={
- PU:'Penalaran Umum',PPU:'Pengetahuan dan Pemahaman Umum',
- PBM:'Pemahaman Bacaan dan Menulis',PK:'Pengetahuan Kuantitatif',
- SAINTEK:'LIP Saintek',SOSHUM:'LIP Soshum',
- LBE:'Literasi Bahasa Inggris',PM:'Penalaran Matematika'
+ PU:'Penalaran Umum',
+ PPU:'Pengetahuan dan Pemahaman Umum',
+ PBM:'Pemahaman Bacaan dan Menulis',
+ PK:'Pengetahuan Kuantitatif',
+ SAINTEK:'Literasi Saintek',
+ SOSHUM:'Literasi Soshum',
+ LBE:'Literasi Bahasa Inggris',
+ PM:'Penalaran Matematika'
 };
+
+const subjectIcons={
+ PU:'🧠',PPU:'📖',PBM:'✍️',PK:'🔢',
+ SAINTEK:'🔬',SOSHUM:'🌍',LBE:'🇬🇧',PM:'📐'
+};
+
+function getMaterialProgress(){
+ return getData('material_progress',{});
+}
+
 function renderMaterials(){
-  $('materialGrid').innerHTML=Object.keys(materials).map(k=>`<button class="subject" onclick="showMaterial('${k}')"><span style="font-size:24px">${({PU:'🧠',PPU:'📖',PBM:'✍️',PK:'🔢',SAINTEK:'🔬',SOSHUM:'🌍',LBE:'🇬🇧',PM:'📐'})[k]}</span><b>${k}</b><small>${subjectNames[k]}</small></button>`).join('');
+ $('materialGrid').innerHTML=Object.keys(materials).map(k=>{
+  const progress=getMaterialProgress();
+  const done=materials[k].filter((t,i)=>{
+   const p=progress[k+'_'+i]||[];
+   return p.length===3&&p.every(Boolean);
+  }).length;
+
+  return `<button class="subject" onclick="showMaterial('${k}')">
+   <span style="font-size:24px">${subjectIcons[k]}</span>
+   <b>${k}</b>
+   <small>${subjectNames[k]}</small>
+   <small>${done}/${materials[k].length} selesai</small>
+  </button>`;
+ }).join('');
 }
+
 function showMaterial(k){
-  $('materialDetail').innerHTML=`<span class="tape">${k}</span><h3>${subjectNames[k]}</h3><ul>${materials[k].map(t=>`<li style="padding:6px 0;font-size:13px">${t}</li>`).join('')}</ul><p style="color:var(--muted)">Centang topik yang sudah kamu pelajari di catatan pribadimu. Semangat! 🌱</p>`;
+ const progress=getMaterialProgress();
+
+ $('materialDetail').innerHTML=`
+  <span class="tape">${subjectIcons[k]} ${k}</span>
+  <h3>${subjectNames[k]}</h3>
+  <p>Checklist perjalanan belajarmu. Setiap topik punya tiga tahap ya! 🌱</p>
+  <div id="materialTopicList">
+   ${materials[k].map((topic,i)=>{
+    const key=k+'_'+i;
+    const p=progress[key]||[false,false,false];
+    const done=p.every(Boolean);
+
+    return `
+     <div class="topic-item ${done?'topic-done':''}">
+      <b>${i+1}. ${topic}</b>
+      <div class="topic-checks">
+       <label>
+        <input type="checkbox" ${p[0]?'checked':''}
+         onchange="updateMaterial('${k}',${i},0,this.checked)">
+        📖 Dipelajari
+       </label>
+       <label>
+        <input type="checkbox" ${p[1]?'checked':''}
+         onchange="updateMaterial('${k}',${i},1,this.checked)">
+        ✏️ Latihan soal
+       </label>
+       <label>
+        <input type="checkbox" ${p[2]?'checked':''}
+         onchange="updateMaterial('${k}',${i},2,this.checked)">
+        🔁 Review
+       </label>
+      </div>
+     </div>`;
+   }).join('')}
+  </div>
+  <div class="material-progress" id="materialProgressText"></div>
+ `;
+
+ updateMaterialProgress(k);
 }
+
+function updateMaterial(k,i,stage,checked){
+ const progress=getMaterialProgress();
+ const key=k+'_'+i;
+ const p=progress[key]||[false,false,false];
+
+ p[stage]=checked;
+ progress[key]=p;
+ store('material_progress',progress);
+
+ showMaterial(k);
+ renderMaterials();
+}
+
+function updateMaterialProgress(k){
+ const progress=getMaterialProgress();
+ const total=materials[k].length;
+ const done=materials[k].filter((t,i)=>{
+  const p=progress[k+'_'+i]||[];
+  return p.length===3&&p.every(Boolean);
+ }).length;
+
+ $('materialProgressText').textContent=
+  `🌷 ${done} dari ${total} topik selesai seluruh tahapnya.`;
+}
+
 renderMaterials();
 
 /* READING NOTES */
@@ -598,22 +796,115 @@ function addCard(){
 drawCard();
 
 /* TRYOUT */
+const tryoutSubjects=[
+ 'PU','PPU','PBM','PK','LBI','LBE','PM'
+];
+
+function getTryoutScores(){
+ const scores={};
+ tryoutSubjects.forEach(s=>{
+  const input=$('score_'+s);
+  scores[s]=input.value===''?null:Number(input.value);
+ });
+ return scores;
+}
+
+function calcTryoutAverage(){
+ const scores=getTryoutScores();
+ const values=Object.values(scores);
+ const complete=values.every(v=>v!==null&&Number.isFinite(v));
+
+ if(!complete){
+  $('tryAverage').textContent='—';
+  const filled=values.filter(v=>v!==null).length;
+  $('averageMessage').textContent=
+   `${filled}/7 subtes sudah diisi. Lengkapi semuanya untuk menghitung rata-rata.`;
+  return null;
+ }
+
+ if(values.some(v=>v<0||v>1000)){
+  $('tryAverage').textContent='—';
+  $('averageMessage').textContent='Nilai harus berada di antara 0–1000.';
+  return null;
+ }
+
+ const average=values.reduce((a,b)=>a+b,0)/values.length;
+ $('tryAverage').textContent=average.toFixed(2);
+ $('averageMessage').textContent='Yeay! Semua subtes sudah terisi 🌷';
+ return Number(average.toFixed(2));
+}
+
 function addTryout(){
-  const name=$('tryName').value.trim(),date=$('tryDate').value,score=$('tryScore').value;
-  if(!name||!date||score===''){alert('Lengkapi nama, tanggal, dan nilai tryout ya!');return}
-  const list=getData('tryouts',[]);
-  list.unshift({name,date,score,note:$('tryNote').value.trim()});store('tryouts',list);
-  $('tryName').value='';$('tryScore').value='';$('tryNote').value='';
-  addXP(10);renderTryouts();
+ const name=$('tryName').value.trim();
+ const date=$('tryDate').value;
+ const scores=getTryoutScores();
+
+ if(!name||!date){
+  alert('Isi nama dan tanggal tryout dulu ya!');
+  return;
+ }
+
+ if(Object.values(scores).some(v=>v!==null&&(v<0||v>1000))){
+  alert('Nilai subtes harus berada di antara 0–1000 ya!');
+  return;
+ }
+
+ const average=calcTryoutAverage();
+ const list=getData('tryouts',[]);
+
+ list.unshift({
+  name,date,scores,average,
+  note:$('tryNote').value.trim()
+ });
+
+ store('tryouts',list);
+
+ $('tryName').value='';
+ $('tryNote').value='';
+ tryoutSubjects.forEach(s=>$('score_'+s).value='');
+
+ $('tryAverage').textContent='—';
+ $('averageMessage').textContent='Lengkapi semua subtes untuk melihat rata-rata.';
+
+ addXP(10);
+ renderTryouts();
 }
+
 function deleteTryout(i){
-  const list=getData('tryouts',[]);list.splice(i,1);store('tryouts',list);renderTryouts();
+ const list=getData('tryouts',[]);
+ list.splice(i,1);
+ store('tryouts',list);
+ renderTryouts();
 }
+
 function renderTryouts(){
-  const list=getData('tryouts',[]);
-  $('tryoutEmpty').style.display=list.length?'none':'block';
-  $('tryoutRows').innerHTML=list.map((x,i)=>`<tr><td>${escapeHTML(x.date)}</td><td>${escapeHTML(x.name)}</td><td><b>${escapeHTML(x.score)}</b></td><td>${escapeHTML(x.note)}</td><td><button class="btn pink small" onclick="deleteTryout(${i})">×</button></td></tr>`).join('');
+ const list=getData('tryouts',[]);
+ $('tryoutEmpty').style.display=list.length?'none':'block';
+
+ $('tryoutRows').innerHTML=list.map((x,i)=>{
+  const avg=x.average!==undefined&&x.average!==null
+   ?Number(x.average).toFixed(2)
+   :x.score!==undefined?escapeHTML(x.score):'Belum lengkap';
+
+  return `<tr>
+   <td>${escapeHTML(x.date)}</td>
+   <td>
+    <b>${escapeHTML(x.name)}</b>
+    <details style="margin-top:5px">
+     <summary style="cursor:pointer;color:var(--muted)">Lihat skor subtes</summary>
+     <small>${tryoutSubjects.map(s=>
+      `${s}: ${x.scores&&x.scores[s]!==null&&x.scores[s]!==undefined
+       ?escapeHTML(x.scores[s]):'—'}`
+     ).join(' · ')}</small>
+    </details>
+   </td>
+   <td><b>${avg}</b></td>
+   <td>${escapeHTML(x.note||'—')}</td>
+   <td><button class="btn pink small" onclick="deleteTryout(${i})">×</button></td>
+  </tr>`;
+ }).join('');
 }
+
 renderTryouts();
 
 /* POMODORO TIMER */

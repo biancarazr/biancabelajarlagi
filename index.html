@@ -200,7 +200,100 @@ body {
 .page {
   background: transparent;
 }
-  
+
+
+/* UTBK COUNTDOWN CARD */
+
+.utbk-countdown {
+  background: linear-gradient(135deg, #fff0f5, #ffe0eb, #fff7f9);
+  border: 1px solid #f4c6d7;
+  border-radius: 22px;
+  padding: 22px;
+  margin: 20px 0;
+  box-shadow: 0 5px 18px rgba(190, 105, 140, 0.10);
+  position: relative;
+  overflow: hidden;
+}
+
+.countdown-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.countdown-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #b66b89;
+  font-weight: 800;
+}
+
+.countdown-top h3 {
+  color: #98536f;
+  margin: 7px 0 4px;
+  font-size: 19px;
+}
+
+.countdown-top p {
+  color: #ad7890;
+  font-size: 12px;
+  margin: 0;
+}
+
+.countdown-cherry {
+  font-size: 35px;
+}
+
+.countdown-numbers {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+  margin: 20px 0;
+}
+
+.countdown-box {
+  background: rgba(255,255,255,0.8);
+  border: 1px solid #f5d0dd;
+  border-radius: 14px;
+  padding: 13px 5px;
+  text-align: center;
+}
+
+.countdown-box strong {
+  display: block;
+  color: #a34f73;
+  font-size: clamp(20px, 4vw, 30px);
+  font-weight: 800;
+}
+
+.countdown-box span {
+  color: #b77b94;
+  font-size: 9px;
+  letter-spacing: 1px;
+  font-weight: 800;
+}
+
+.countdown-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: #a66c84;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .utbk-countdown {
+    padding: 16px;
+  }
+
+  .countdown-numbers {
+    gap: 5px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -250,7 +343,7 @@ body {
   <div class="hero">
     <div>
       <span class="tape">YOUR STUDY JOURNAL ✿</span>
-      <h2>Hi, study buddy! 🌷</h2>
+      <h2>Hi, Bianca! 🌷</h2>
       <p>Welcome to your cozy little study corner. Take a breath, make a plan, and enjoy every little progress.</p>
       <p style="margin-top:12px;font-weight:900;color:var(--deep)">You can do this, one page at a time! 🍓</p>
     </div>
@@ -262,6 +355,46 @@ body {
     <div class="stat"><span class="emoji">🌱</span><strong id="levelValue">Level 1</strong><small>Your study level</small></div>
     <div class="stat"><span class="emoji">📖</span><strong id="sessionValue">0</strong><small>Focus sessions</small></div>
   </div>
+  
+<!-- UTBK COUNTDOWN -->
+<div class="utbk-countdown">
+  <div class="countdown-top">
+    <div>
+      <span class="countdown-label">🎀 YOUR BIG DREAM</span>
+      <h3>UTBK COUNTDOWN</h3>
+      <p>Every little step brings you closer!</p>
+    </div>
+    <span class="countdown-cherry">🍒</span>
+  </div>
+
+  <div class="countdown-numbers">
+    <div class="countdown-box">
+      <strong id="utbkDays">000</strong>
+      <span>DAYS</span>
+    </div>
+
+    <div class="countdown-box">
+      <strong id="utbkHours">00</strong>
+      <span>HOURS</span>
+    </div>
+
+    <div class="countdown-box">
+      <strong id="utbkMinutes">00</strong>
+      <span>MINUTES</span>
+    </div>
+
+    <div class="countdown-box">
+      <strong id="utbkSeconds">00</strong>
+      <span>SECONDS</span>
+    </div>
+  </div>
+
+  <div class="countdown-bottom">
+    <span>📅 20 April 2027</span>
+    <span id="utbkMessage">You can do this! 🌷</span>
+  </div>
+</div>
+
   <div class="grid-2">
     <div class="card">
       <div class="card-head"><h3>🌼 Today's little goals</h3><span class="badge" id="goalCount">0/4</span></div>
@@ -1112,6 +1245,52 @@ function checkReminders(){
 }
 setInterval(checkReminders,15000);
 renderPlans();
+
+  
+/* UTBK COUNTDOWN TIMER */
+
+function updateUTBKCountdown() {
+  const targetDate = new Date("2027-04-20T00:00:00+07:00");
+  const now = new Date();
+  const difference = targetDate.getTime() - now.getTime();
+
+  const daysElement = document.getElementById("utbkDays");
+  const hoursElement = document.getElementById("utbkHours");
+  const minutesElement = document.getElementById("utbkMinutes");
+  const secondsElement = document.getElementById("utbkSeconds");
+  const messageElement = document.getElementById("utbkMessage");
+
+  if (!daysElement) return;
+
+  if (difference <= 0) {
+    daysElement.textContent = "00";
+    hoursElement.textContent = "00";
+    minutesElement.textContent = "00";
+    secondsElement.textContent = "00";
+    messageElement.textContent = "UTBK day is here! 🌷";
+    return;
+  }
+
+  const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+  const hours = Math.floor(
+    (difference / (1000 * 60 * 60)) % 24
+  );
+  const minutes = Math.floor(
+    (difference / (1000 * 60)) % 60
+  );
+  const seconds = Math.floor(
+    (difference / 1000) % 60
+  );
+
+  daysElement.textContent = days;
+  hoursElement.textContent = String(hours).padStart(2, "0");
+  minutesElement.textContent = String(minutes).padStart(2, "0");
+  secondsElement.textContent = String(seconds).padStart(2, "0");
+}
+
+updateUTBKCountdown();
+setInterval(updateUTBKCountdown, 1000);
+
 </script>
 </body>
 </html>

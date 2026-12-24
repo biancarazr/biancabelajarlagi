@@ -293,8 +293,54 @@ body {
     gap: 5px;
   }
 }
+  
+/* GLASS HEADER + DOVE ACCENT */
+
+.topbar {
+  background: rgba(255, 255, 255, 0.48) !important;
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+  border-radius: 25px;
+  box-shadow:
+    0 8px 28px rgba(190, 130, 155, 0.12),
+    inset 0 1px 0 rgba(255,255,255,0.8) !important;
+}
+
+.brand h1 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.dove-accent {
+  display: inline-block;
+  font-size: 25px;
+  filter: drop-shadow(0 3px 3px rgba(180, 130, 150, 0.2));
+  transform: rotate(-10deg);
+}
+
+/* FKG LOGO SIZE */
+
+.fkg-logo {
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  max-width: 38px !important;
+  min-height: 38px !important;
+  max-height: 38px !important;
+  object-fit: contain !important;
+  display: block;
+  padding: 0 !important;
+  margin: 0 8px 0 0;
+  background: transparent !important;
+  border: none !important;
+  flex-shrink: 0;
+}
 
 </style>
+
 </head>
 <body>
 <div class="app">
@@ -302,7 +348,10 @@ body {
   <div class="brand">
     <div class="logo">⋆˚✿🍒˚</div>
     <div>
-      <h1>Bianca Study Progress</h1>
+      <h1>
+  Bianca Study Progress
+  <span class="dove-accent">🕊️</span>
+</h1>
       <p>little steps, big dreams ✿</p>
     </div>
   </div>
@@ -343,7 +392,7 @@ body {
   <div class="hero">
     <div>
       <span class="tape">YOUR STUDY JOURNAL ✿</span>
-      <h2>Hi, Bianca! 🌷</h2>
+      <h2>Hi, Pejuang PTN! 🌷</h2>
       <p>Welcome to your cozy little study corner. Take a breath, make a plan, and enjoy every little progress.</p>
       <p style="margin-top:12px;font-weight:900;color:var(--deep)">You can do this, one page at a time! 🍓</p>
     </div>

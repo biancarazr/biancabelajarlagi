@@ -219,7 +219,7 @@ th{color:#657957}
   <button class="nav-btn" data-page="tryout">📝 Tryout Tracker</button>
   <button class="nav-btn" data-page="focus">⏳ Focus Room</button>
   <button class="nav-btn" data-page="planner">🗓️ Study Planner</button>
-  <div class="side-note">🍵 <b>Little reminder:</b><br>Belajar sedikit demi sedikit juga tetap sebuah kemajuan!</div>
+  <div class="side-note">🍵 <b>Little reminder:</b><br>a little consistent make a dream come true, make it happen!</div>
 </aside>
 
 <main>
@@ -370,24 +370,112 @@ th{color:#657957}
   </div>
 </section>
 
+
 <section id="tryout" class="page">
-  <div class="page-heading"><div><h2>Tryout Tracker 📝</h2><p>Keep track of your practice and celebrate progress.</p></div><span>⭐</span></div>
+  <div class="page-heading">
+    <div>
+      <h2>Tryout Tracker 📝</h2>
+      <p>Keep track of your practice and celebrate progress.</p>
+    </div>
+    <span>⭐</span>
+  </div>
+
   <div class="card">
     <h3>🌷 Add a tryout result</h3>
+
     <div class="grid-2">
-      <div><label>Tryout name</label><input class="input" id="tryName" placeholder="e.g. Tryout 01"></div>
-      <div><label>Date</label><input class="input" id="tryDate" type="date"></div>
-      <div><label>Score</label><input class="input" id="tryScore" type="number" min="0" placeholder="Your score"></div>
-      <div><label>Notes</label><input class="input" id="tryNote" placeholder="What needs improvement?"></div>
+      <div>
+        <label>Tryout name</label>
+        <input class="input" id="tryName" placeholder="e.g. Tryout 01">
+      </div>
+
+      <div>
+        <label>Date</label>
+        <input class="input" id="tryDate" type="date">
+      </div>
     </div>
-    <button class="btn" onclick="addTryout()">Save result 🍓</button>
+
+    <h3 style="margin-top:20px">📊 Subtest scores</h3>
+    <p style="color:var(--muted);font-size:13px">
+      Masukkan nilai setiap subtes (0–1000).
+    </p>
+
+    <div class="grid-2">
+      <div>
+        <label>PU</label>
+        <input class="input" id="score_PU" type="number" min="0" max="1000" placeholder="0–1000" oninput="calcTryoutAverage()">
+      </div>
+
+      <div>
+        <label>PPU</label>
+        <input class="input" id="score_PPU" type="number" min="0" max="1000" placeholder="0–1000" oninput="calcTryoutAverage()">
+      </div>
+
+      <div>
+        <label>PBM</label>
+        <input class="input" id="score_PBM" type="number" min="0" max="1000" placeholder="0–1000" oninput="calcTryoutAverage()">
+      </div>
+
+      <div>
+        <label>PK</label>
+        <input class="input" id="score_PK" type="number" min="0" max="1000" placeholder="0–1000" oninput="calcTryoutAverage()">
+      </div>
+
+      <div>
+        <label>LBI</label>
+        <input class="input" id="score_LBI" type="number" min="0" max="1000" placeholder="0–1000" oninput="calcTryoutAverage()">
+      </div>
+
+      <div>
+        <label>LBE</label>
+        <input class="input" id="score_LBE" type="number" min="0" max="1000" placeholder="0–1000" oninput="calcTryoutAverage()">
+      </div>
+
+      <div>
+        <label>PM</label>
+        <input class="input" id="score_PM" type="number" min="0" max="1000" placeholder="0–1000" oninput="calcTryoutAverage()">
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px;text-align:center;background:var(--soft)">
+      <p>🌸 Rata-rata total skor</p>
+      <h2 id="tryAverage">—</h2>
+      <small id="averageMessage">
+        Lengkapi semua subtes untuk melihat rata-rata.
+      </small>
+    </div>
+
+    <div style="margin-top:15px">
+      <label>Notes</label>
+      <input class="input" id="tryNote" placeholder="What needs improvement?">
+    </div>
+
+    <button class="btn" onclick="addTryout()" style="margin-top:15px">
+      Save result 🍓
+    </button>
   </div>
+
   <div class="card" style="margin-top:15px">
     <h3>📈 My tryout history</h3>
+
     <div class="table-wrap">
-      <table><thead><tr><th>Date</th><th>Tryout</th><th>Score</th><th>Notes</th><th></th></tr></thead><tbody id="tryoutRows"></tbody></table>
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Tryout</th>
+            <th>Average</th>
+            <th>Notes</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="tryoutRows"></tbody>
+      </table>
     </div>
-    <div id="tryoutEmpty" class="empty">Your tryout history will appear here 🌱</div>
+
+    <div id="tryoutEmpty" class="empty">
+      Your tryout history will appear here 🌱
+    </div>
   </div>
 </section>
 
@@ -783,152 +871,150 @@ function addCard(){
 }
 drawCard();
 
+
 /* TRYOUT */
-  /* TRYOUT */
-const tryoutSubjects=[
- 'PU','PPU','PBM','PK','LBI','LBE','PM'
+
+const tryoutSubjects = [
+  'PU', 'PPU', 'PBM', 'PK', 'LBI', 'LBE', 'PM'
 ];
 
-function getTryoutScores(){
- const scores={};
- tryoutSubjects.forEach(s=>{
-  const input=$('score_'+s);
-  scores[s]=input.value===''?null:Number(input.value);
- });
- return scores;
+function getTryoutScores() {
+  const scores = {};
+
+  tryoutSubjects.forEach(subject => {
+    const value = $('score_' + subject).value;
+    scores[subject] = value === '' ? null : Number(value);
+  });
+
+  return scores;
 }
 
-function calcTryoutAverage(){
- const scores=getTryoutScores();
- const values=Object.values(scores);
- const complete=values.every(v=>v!==null&&Number.isFinite(v));
+function calcTryoutAverage() {
+  const scores = getTryoutScores();
+  const values = Object.values(scores);
 
- if(!complete){
-  $('tryAverage').textContent='—';
-  const filled=values.filter(v=>v!==null).length;
-  $('averageMessage').textContent=
-   `${filled}/7 subtes sudah diisi. Lengkapi semuanya untuk menghitung rata-rata.`;
-  return null;
- }
+  const filled = values.filter(v => v !== null).length;
+  const complete = filled === 7;
 
- if(values.some(v=>v<0||v>1000)){
-  $('tryAverage').textContent='—';
-  $('averageMessage').textContent='Nilai harus berada di antara 0–1000.';
-  return null;
- }
+  if (!complete) {
+    $('tryAverage').textContent = '—';
+    $('averageMessage').textContent =
+      `${filled}/7 subtes sudah diisi. Lengkapi semuanya untuk menghitung rata-rata.`;
+    return null;
+  }
 
- const average=values.reduce((a,b)=>a+b,0)/values.length;
- $('tryAverage').textContent=average.toFixed(2);
- $('averageMessage').textContent='Yeay! Semua subtes sudah terisi 🌷';
- return Number(average.toFixed(2));
+  if (values.some(v => !Number.isFinite(v) || v < 0 || v > 1000)) {
+    $('tryAverage').textContent = '—';
+    $('averageMessage').textContent =
+      'Nilai harus berada di antara 0–1000.';
+    return null;
+  }
+
+  const average =
+    values.reduce((total, value) => total + value, 0) / 7;
+
+  $('tryAverage').textContent = average.toFixed(2);
+  $('averageMessage').textContent =
+    'Yeay! Semua subtes sudah terisi 🌷';
+
+  return Number(average.toFixed(2));
 }
 
-function addTryout(){
- const name=$('tryName').value.trim();
- const date=$('tryDate').value;
- const scores=getTryoutScores();
+function addTryout() {
+  const name = $('tryName').value.trim();
+  const date = $('tryDate').value;
+  const scores = getTryoutScores();
 
- if(!name||!date){
-  alert('Isi nama dan tanggal tryout dulu ya!');
-  return;
- }
+  if (!name || !date) {
+    alert('Isi nama dan tanggal tryout dulu ya!');
+    return;
+  }
 
- if(Object.values(scores).some(v=>v!==null&&(v<0||v>1000))){
-  alert('Nilai subtes harus berada di antara 0–1000 ya!');
-  return;
- }
+  const values = Object.values(scores);
 
- const average=calcTryoutAverage();
- const list=getData('tryouts',[]);
+  if (values.some(v => v !== null &&
+      (!Number.isFinite(v) || v < 0 || v > 1000))) {
+    alert('Nilai setiap subtes harus berada di antara 0–1000 ya!');
+    return;
+  }
 
- list.unshift({
-  name,date,scores,average,
-  note:$('tryNote').value.trim()
- });
+  const average = calcTryoutAverage();
+  const list = getData('tryouts', []);
 
- store('tryouts',list);
+  list.unshift({
+    name,
+    date,
+    scores,
+    average,
+    note: $('tryNote').value.trim()
+  });
 
- $('tryName').value='';
- $('tryNote').value='';
- tryoutSubjects.forEach(s=>$('score_'+s).value='');
+  store('tryouts', list);
 
- $('tryAverage').textContent='—';
- $('averageMessage').textContent='Lengkapi semua subtes untuk melihat rata-rata.';
+  $('tryName').value = '';
+  $('tryNote').value = '';
 
- addXP(10);
- renderTryouts();
+  tryoutSubjects.forEach(subject => {
+    $('score_' + subject).value = '';
+  });
+
+  $('tryAverage').textContent = '—';
+  $('averageMessage').textContent =
+    'Lengkapi semua subtes untuk melihat rata-rata.';
+
+  addXP(10);
+  renderTryouts();
 }
 
-function deleteTryout(i){
- const list=getData('tryouts',[]);
- list.splice(i,1);
- store('tryouts',list);
- renderTryouts();
+function deleteTryout(index) {
+  const list = getData('tryouts', []);
+  list.splice(index, 1);
+  store('tryouts', list);
+  renderTryouts();
 }
 
-function renderTryouts(){
- const list=getData('tryouts',[]);
- $('tryoutEmpty').style.display=list.length?'none':'block';
+function renderTryouts() {
+  const list = getData('tryouts', []);
 
- $('tryoutRows').innerHTML=list.map((x,i)=>{
-  const avg=x.average!==undefined&&x.average!==null
-   ?Number(x.average).toFixed(2)
-   :x.score!==undefined?escapeHTML(x.score):'Belum lengkap';
+  $('tryoutEmpty').style.display =
+    list.length ? 'none' : 'block';
 
-  return `<tr>
-   <td>${escapeHTML(x.date)}</td>
-   <td>
-    <b>${escapeHTML(x.name)}</b>
-    <details style="margin-top:5px">
-     <summary style="cursor:pointer;color:var(--muted)">Lihat skor subtes</summary>
-     <small>${tryoutSubjects.map(s=>
-      `${s}: ${x.scores&&x.scores[s]!==null&&x.scores[s]!==undefined
-       ?escapeHTML(x.scores[s]):'—'}`
-     ).join(' · ')}</small>
-    </details>
-   </td>
-   <td><b>${avg}</b></td>
-   <td>${escapeHTML(x.note||'—')}</td>
-   <td><button class="btn pink small" onclick="deleteTryout(${i})">×</button></td>
-  </tr>`;
- }).join('');
-}
+  $('tryoutRows').innerHTML = list.map((item, index) => {
+    const average =
+      item.average !== null && item.average !== undefined
+        ? Number(item.average).toFixed(2)
+        : 'Belum lengkap';
 
-renderTryouts();
+    const details = tryoutSubjects.map(subject => {
+      const value = item.scores?.[subject];
+      return `${subject}: ${
+        value !== null && value !== undefined
+          ? escapeHTML(value)
+          : '—'
+      }`;
+    }).join(' · ');
 
-function deleteTryout(i){
- const list=getData('tryouts',[]);
- list.splice(i,1);
- store('tryouts',list);
- renderTryouts();
-}
-
-function renderTryouts(){
- const list=getData('tryouts',[]);
- $('tryoutEmpty').style.display=list.length?'none':'block';
-
- $('tryoutRows').innerHTML=list.map((x,i)=>{
-  const avg=x.average!==undefined&&x.average!==null
-   ?Number(x.average).toFixed(2)
-   :x.score!==undefined?escapeHTML(x.score):'Belum lengkap';
-
-  return `<tr>
-   <td>${escapeHTML(x.date)}</td>
-   <td>
-    <b>${escapeHTML(x.name)}</b>
-    <details style="margin-top:5px">
-     <summary style="cursor:pointer;color:var(--muted)">Lihat skor subtes</summary>
-     <small>${tryoutSubjects.map(s=>
-      `${s}: ${x.scores&&x.scores[s]!==null&&x.scores[s]!==undefined
-       ?escapeHTML(x.scores[s]):'—'}`
-     ).join(' · ')}</small>
-    </details>
-   </td>
-   <td><b>${avg}</b></td>
-   <td>${escapeHTML(x.note||'—')}</td>
-   <td><button class="btn pink small" onclick="deleteTryout(${i})">×</button></td>
-  </tr>`;
- }).join('');
+    return `
+      <tr>
+        <td>${escapeHTML(item.date)}</td>
+        <td>
+          <b>${escapeHTML(item.name)}</b>
+          <details style="margin-top:5px">
+            <summary style="cursor:pointer;color:var(--muted)">
+              Lihat skor subtes
+            </summary>
+            <small>${details}</small>
+          </details>
+        </td>
+        <td><b>${average}</b></td>
+        <td>${escapeHTML(item.note || '—')}</td>
+        <td>
+          <button class="btn pink small"
+            onclick="deleteTryout(${index})">×</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
 }
 
 renderTryouts();

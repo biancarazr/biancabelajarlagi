@@ -322,7 +322,66 @@ body {
 }
   
 </style>
-
+<style>
+/* STUDY VIBES */
+.vibes-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+}
+.sound-option{
+  background:linear-gradient(135deg,#edf2e5,#fff5f7);
+  border:1.5px solid #dce6ce;
+  border-radius:17px;
+  padding:15px;
+  text-align:center;
+  cursor:pointer;
+  color:var(--deep);
+  font-weight:900;
+  transition:.2s;
+}
+.sound-option:hover{transform:translateY(-3px)}
+.sound-option.playing{
+  background:#fbe8ee;
+  border:2px solid #e99ab6;
+}
+.sound-option span{
+  display:block;
+  font-size:28px;
+  margin-bottom:7px;
+}
+.vibes-panel{
+  background:linear-gradient(135deg,#fff5f7,#edf2e5);
+  border:1.5px dashed #c5cfae;
+  padding:20px;
+  border-radius:20px;
+  margin:14px 0;
+}
+.vibes-input{
+  width:100%;
+  padding:12px;
+  border:1.5px solid var(--border);
+  border-radius:13px;
+  margin:8px 0;
+  background:white;
+}
+.vibes-frame{
+  width:100%;
+  height:220px;
+  border:0;
+  border-radius:15px;
+  margin-top:12px;
+  background:#fff9f1;
+}
+.vibes-status{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:10px;
+}
+@media(max-width:520px){
+  .vibes-grid{grid-template-columns:1fr 1fr}
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -365,6 +424,7 @@ body {
   <button class="nav-btn" data-page="flash">🗂️ Flashcard Garden</button>
   <button class="nav-btn" data-page="tryout">📝 Tryout Tracker</button>
   <button class="nav-btn" data-page="focus">⏳ Focus Room</button>
+  <button class="nav-btn" data-page="vibes">🎧 Study Vibes</button>
   <button class="nav-btn" data-page="planner">🗓️ Study Planner</button>
   <div class="side-note">🍵 <b>Little reminder:</b><br>a little consistent make a dream come true, make it happen!</div>
 </aside>
@@ -710,6 +770,107 @@ body {
 </section>
 
 <div class="footer">Made with 🍓, matcha & a little bit of magic · Bianca Study Progress</div>
+  <!-- STUDY VIBES -->
+<section id="vibes" class="page">
+
+  <div class="page-heading">
+    <div>
+      <h2>Study Vibes 🎧</h2>
+      <p>Make your study time a little more magical.</p>
+    </div>
+    <span style="font-size:35px">☁️</span>
+  </div>
+
+  <div class="hero">
+    <div>
+      <span class="tape">YOUR LITTLE SOUND CORNER</span>
+      <h2>Find your calm 🌷</h2>
+      <p>Choose your favorite sounds, play your music, and enjoy your little study moment.</p>
+    </div>
+    <div class="hero-art">🎧</div>
+  </div>
+
+  <!-- AMBIENT SOUNDS -->
+  <div class="card">
+    <h3>🌧️ Ambient Sounds</h3>
+    <p>Pick a cozy atmosphere for your study session.</p>
+
+    <div class="vibes-grid">
+      <button class="sound-option" data-sound="rain">
+        <span>🌧️</span>Rain Sounds
+      </button>
+
+      <button class="sound-option" data-sound="ocean">
+        <span>🌊</span>Ocean Waves
+      </button>
+
+      <button class="sound-option" data-sound="forest">
+        <span>🌳</span>Forest Birds
+      </button>
+
+      <button class="sound-option" data-sound="night">
+        <span>🌙</span>Night Crickets
+      </button>
+    </div>
+
+    <div class="vibes-panel">
+      <div class="card-head">
+        <b>🎵 Sound control</b>
+        <span id="soundStatus" class="badge">Not playing</span>
+      </div>
+
+      <p id="soundDescription">Choose a sound to get started.</p>
+
+      <label>Volume</label>
+      <input id="soundVolume" type="range"
+        min="0" max="100" value="35"
+        style="width:100%;accent-color:#9caf83">
+
+      <button class="btn pink" id="stopSound">
+        ■ Stop sound
+      </button>
+    </div>
+  </div>
+
+  <!-- MUSIC PLAYLIST -->
+  <div class="card" style="margin-top:16px">
+    <h3>🎧 My Music Playlist</h3>
+    <p>Add your favorite Spotify or YouTube playlist here!</p>
+
+    <div class="vibes-panel">
+      <label>Playlist name</label>
+      <input class="vibes-input" id="playlistName"
+        placeholder="e.g. My Study Playlist">
+
+      <label>Playlist platform</label>
+      <select class="vibes-input" id="playlistPlatform">
+        <option value="spotify">Spotify</option>
+        <option value="youtube">YouTube</option>
+      </select>
+
+      <label>Playlist URL</label>
+      <input class="vibes-input" id="playlistURL"
+        placeholder="Paste your playlist link here">
+
+      <button class="btn pink" id="savePlaylist">
+        + Add my playlist
+      </button>
+    </div>
+
+    <div id="playlistContainer">
+      <p class="empty">
+        🍓 Your playlists will appear here.
+      </p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px;text-align:center">
+    <h3>💌 A little reminder</h3>
+    <p>Put on your favorite sound, take a deep breath, and remember that every little step counts.</p>
+    <span style="font-size:28px">🍓 ☁️ 🌷</span>
+  </div>
+
+</section>
 </main>
 </div>
 </div>
@@ -1321,6 +1482,335 @@ function updateUTBKCountdown() {
 
 updateUTBKCountdown();
 setInterval(updateUTBKCountdown, 1000);
+
+  // =============================
+// STUDY VIBES - AMBIENT SOUNDS
+// =============================
+
+let vibeContext = null;
+let vibeSource = null;
+let vibeGain = null;
+let vibeFilter = null;
+let vibeLfo = null;
+let vibeLfoGain = null;
+let vibeOscillators = [];
+let vibeCurrent = null;
+let birdInterval = null;
+
+function stopVibe() {
+  if (birdInterval) clearInterval(birdInterval);
+  birdInterval = null;
+
+  if (vibeSource) {
+    try { vibeSource.stop(); } catch(e) {}
+  }
+
+  vibeOscillators.forEach(o => {
+    try { o.stop(); } catch(e) {}
+  });
+
+  if (vibeLfo) {
+    try { vibeLfo.stop(); } catch(e) {}
+  }
+
+  vibeSource = null;
+  vibeLfo = null;
+  vibeLfoGain = null;
+  vibeOscillators = [];
+  vibeCurrent = null;
+
+  document.querySelectorAll('.sound-option')
+    .forEach(b => b.classList.remove('playing'));
+
+  document.getElementById('soundStatus').textContent = 'Not playing';
+  document.getElementById('soundDescription').textContent =
+    'Choose a sound to get started.';
+}
+
+function playVibe(type) {
+  stopVibe();
+
+  const AudioContextClass =
+    window.AudioContext || window.webkitAudioContext;
+
+  if (!AudioContextClass) {
+    alert('Your browser does not support audio.');
+    return;
+  }
+
+  if (!vibeContext) vibeContext = new AudioContextClass();
+
+  vibeContext.resume();
+
+  const ctx = vibeContext;
+  const gain = ctx.createGain();
+  const filter = ctx.createBiquadFilter();
+
+  gain.gain.value =
+    Number(document.getElementById('soundVolume').value) / 100;
+
+  filter.type = 'lowpass';
+  filter.frequency.value = 4000;
+
+  const buffer = ctx.createBuffer(
+    1, ctx.sampleRate * 3, ctx.sampleRate
+  );
+
+  const data = buffer.getChannelData(0);
+
+  for (let i = 0; i < data.length; i++) {
+    data[i] = Math.random() * 2 - 1;
+  }
+
+  const source = ctx.createBufferSource();
+  source.buffer = buffer;
+  source.loop = true;
+
+  source.connect(filter);
+  filter.connect(gain);
+  gain.connect(ctx.destination);
+
+  let description = '';
+
+  if (type === 'rain') {
+    filter.type = 'highpass';
+    filter.frequency.value = 650;
+    description = 'Gentle rainfall ambience 🌧️';
+  }
+
+  if (type === 'ocean') {
+    filter.type = 'lowpass';
+    filter.frequency.value = 500;
+
+    const lfo = ctx.createOscillator();
+    const lfoGain = ctx.createGain();
+
+    lfo.frequency.value = 0.12;
+    lfoGain.gain.value = 0.45;
+
+    lfo.connect(lfoGain);
+    lfoGain.connect(gain.gain);
+    lfo.start();
+
+    vibeLfo = lfo;
+    vibeLfoGain = lfoGain;
+
+    description = 'Soft ocean wave ambience 🌊';
+  }
+
+  if (type === 'forest') {
+    filter.type = 'lowpass';
+    filter.frequency.value = 1800;
+
+    description = 'Forest ambience with little bird-like chirps 🌳';
+
+    birdInterval = setInterval(() => {
+      if (!vibeContext || vibeCurrent !== 'forest') return;
+
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.value = 1500 + Math.random() * 1300;
+
+      g.gain.setValueAtTime(0.0001, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(
+        0.08, ctx.currentTime + 0.03
+      );
+      g.gain.exponentialRampToValueAtTime(
+        0.0001, ctx.currentTime + 0.25
+      );
+
+      osc.connect(g);
+      g.connect(ctx.destination);
+
+      osc.start();
+      osc.stop(ctx.currentTime + 0.3);
+
+      vibeOscillators.push(osc);
+    }, 1100);
+  }
+
+  if (type === 'night') {
+    filter.type = 'lowpass';
+    filter.frequency.value = 1200;
+
+    description = 'Soft night ambience with cricket-like tones 🌙';
+
+    birdInterval = setInterval(() => {
+      if (!vibeContext || vibeCurrent !== 'night') return;
+
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.value = 4200;
+
+      g.gain.setValueAtTime(0.0001, ctx.currentTime);
+      g.gain.linearRampToValueAtTime(0.035, ctx.currentTime + 0.05);
+      g.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 0.2);
+
+      osc.connect(g);
+      g.connect(ctx.destination);
+
+      osc.start();
+      osc.stop(ctx.currentTime + 0.22);
+
+      vibeOscillators.push(osc);
+    }, 500);
+  }
+
+  source.start();
+
+  vibeSource = source;
+  vibeGain = gain;
+  vibeFilter = filter;
+  vibeCurrent = type;
+
+  document.querySelectorAll('.sound-option')
+    .forEach(b => {
+      b.classList.toggle('playing', b.dataset.sound === type);
+    });
+
+  document.getElementById('soundStatus').textContent = '▶ Playing';
+  document.getElementById('soundDescription').textContent = description;
+}
+
+document.querySelectorAll('.sound-option').forEach(button => {
+  button.addEventListener('click', () => {
+    playVibe(button.dataset.sound);
+  });
+});
+
+document.getElementById('stopSound').addEventListener('click', stopVibe);
+
+document.getElementById('soundVolume').addEventListener('input', e => {
+  if (vibeGain) {
+    vibeGain.gain.setTargetAtTime(
+      Number(e.target.value) / 100,
+      vibeContext.currentTime,
+      0.05
+    );
+  }
+});
+
+// =============================
+// MY MUSIC PLAYLIST
+// =============================
+
+function getPlaylists() {
+  return JSON.parse(localStorage.getItem('biancaPlaylists') || '[]');
+}
+
+function renderPlaylists() {
+  const container = document.getElementById('playlistContainer');
+  const playlists = getPlaylists();
+
+  if (!playlists.length) {
+    container.innerHTML =
+      '<p class="empty">🍓 Your playlists will appear here.</p>';
+    return;
+  }
+
+  container.innerHTML = '';
+
+  playlists.forEach((item, index) => {
+    const card = document.createElement('div');
+    card.className = 'vibes-panel';
+
+    const title = document.createElement('h3');
+    title.textContent = '🎵 ' + item.name;
+
+    const frame = document.createElement('iframe');
+    frame.className = 'vibes-frame';
+    frame.src = item.embed;
+    frame.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+    frame.loading = 'lazy';
+    frame.title = item.name;
+
+    const remove = document.createElement('button');
+    remove.className = 'btn pink small';
+    remove.textContent = 'Remove playlist';
+
+    remove.addEventListener('click', () => {
+      const updated = getPlaylists();
+      updated.splice(index, 1);
+      localStorage.setItem('biancaPlaylists', JSON.stringify(updated));
+      renderPlaylists();
+    });
+
+    card.append(title, frame, remove);
+    container.appendChild(card);
+  });
+}
+
+document.getElementById('savePlaylist').addEventListener('click', () => {
+  const name = document.getElementById('playlistName').value.trim();
+  const platform = document.getElementById('playlistPlatform').value;
+  const rawURL = document.getElementById('playlistURL').value.trim();
+
+  if (!name || !rawURL) {
+    alert('Please enter your playlist name and link!');
+    return;
+  }
+
+  let url;
+
+  try {
+    url = new URL(rawURL);
+  } catch(e) {
+    alert('Please enter a valid playlist URL.');
+    return;
+  }
+
+  let embed = '';
+
+  if (platform === 'spotify') {
+    if (url.hostname !== 'open.spotify.com') {
+      alert('Please use a Spotify playlist link.');
+      return;
+    }
+
+    const match = url.pathname.match(/^\/playlist\/([a-zA-Z0-9]+)/);
+
+    if (!match) {
+      alert('Please use a Spotify playlist URL.');
+      return;
+    }
+
+    embed = 'https://open.spotify.com/embed/playlist/' + match[1];
+  }
+
+  if (platform === 'youtube') {
+    if (!['youtube.com', 'www.youtube.com', 'm.youtube.com'].includes(url.hostname)) {
+      alert('Please use a YouTube playlist link.');
+      return;
+    }
+
+    const list = url.searchParams.get('list');
+
+    if (!list) {
+      alert('Please use a YouTube playlist URL.');
+      return;
+    }
+
+    embed = 'https://www.youtube-nocookie.com/embed/videoseries?list=' +
+      encodeURIComponent(list);
+  }
+
+  const playlists = getPlaylists();
+
+  playlists.push({name, platform, embed});
+
+  localStorage.setItem('biancaPlaylists', JSON.stringify(playlists));
+
+  document.getElementById('playlistName').value = '';
+  document.getElementById('playlistURL').value = '';
+
+  renderPlaylists();
+});
+
+renderPlaylists();
 
 </script>
 </body>

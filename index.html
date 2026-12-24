@@ -1,595 +1,845 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Matcha Study Club 🌷</title>
-
+<title>Bianca Study Progress 🎀</title>
 <style>
+:root {
+ --pink:#f04f91;
+ --pink2:#ff83b5;
+ --light:#fff0f6;
+ --white:#fff;
+ --green:#849b69;
+ --matcha:#e5edd9;
+ --dark:#49323e;
+ --muted:#927e88;
+ --border:#f5d8e5;
+}
 *{box-sizing:border-box}
-
 body{
- margin:0;
- font-family:'Trebuchet MS',sans-serif;
- background:#fffaf8;
- color:#65545a;
+ margin:0;background:#fff9fc;color:var(--dark);
+ font-family:Arial,sans-serif;
 }
-
 header{
- background:linear-gradient(120deg,#f7dfe8,#e5eddc);
- padding:25px;
- text-align:center;
+ background:linear-gradient(120deg,#f34e91,#ff9ec3);
+ color:white;padding:23px 5%;
+ display:flex;justify-content:space-between;
+ align-items:center;flex-wrap:wrap;gap:15px;
 }
-
-header h1{
- color:#81586a;
- margin:0;
- font-size:30px;
-}
-
-header p{letter-spacing:2px;font-size:12px}
-
+.logo{font-size:25px;font-weight:900}
+.logo small{display:block;font-size:11px;letter-spacing:3px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:#ffffff35;padding:10px 15px;border-radius:20px}
 nav{
- display:flex;
- gap:8px;
- justify-content:center;
- flex-wrap:wrap;
- padding:15px;
- background:white;
- position:sticky;
- top:0;
+ display:flex;gap:8px;padding:13px;
+ background:white;position:sticky;top:0;z-index:10;
+ overflow-x:auto;border-bottom:1px solid var(--border);
 }
-
-button{
- border:0;
- padding:11px 16px;
- border-radius:14px;
- background:#f5e6eb;
- color:#81586a;
- cursor:pointer;
- font-weight:bold;
+nav button{
+ border:0;background:#fff0f6;color:#a83d70;
+ padding:11px 15px;border-radius:13px;
+ white-space:nowrap;cursor:pointer;font-weight:bold;
 }
-
-button:hover{background:#dce8ce}
-
-.active{background:#71845e;color:white}
-
-main{
- max-width:1000px;
- margin:25px auto;
- padding:15px;
-}
-
+nav button.active{background:var(--pink);color:white}
+main{max-width:1150px;margin:25px auto;padding:0 17px 60px}
 .page{display:none}
 .page.active{display:block}
-
-.hero,.card{
- background:white;
- border-radius:22px;
- padding:25px;
- margin-bottom:18px;
- box-shadow:0 5px 20px #00000008;
-}
-
 .hero{
- background:linear-gradient(120deg,#f8e4eb,#e9efdf);
+ padding:30px;border-radius:25px;
+ background:linear-gradient(120deg,#ffd5e6,#e7eedc);
+ margin-bottom:20px;
 }
-
-h2,h3{color:#81586a}
-
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:15px;
+.hero h1{font-size:clamp(26px,5vw,38px);margin:8px 0}
+h2,h3{color:#a33f70}
+.card{
+ background:white;border:1px solid var(--border);
+ padding:21px;border-radius:21px;
+ box-shadow:0 6px 22px #a83d7009;
+ margin-bottom:16px;
 }
-
-.big{
- font-size:30px;
- color:#71845e;
- font-weight:bold;
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.big{font-size:30px;font-weight:900;color:var(--pink)}
+.muted{color:var(--muted);font-size:13px}
+.tag{background:var(--matcha);color:#61764c;padding:5px 11px;border-radius:20px;font-size:12px}
+.btn{
+ display:inline-block;border:0;background:var(--pink);
+ color:white;padding:11px 17px;border-radius:13px;
+ font-weight:bold;text-decoration:none;cursor:pointer;
+ margin:3px 2px;
 }
-
-.muted{color:#a08d94}
-
-.timer{
- font-size:65px;
- color:#71845e;
- font-weight:bold;
- text-align:center;
+.btn.green{background:var(--green)}
+.btn.light{background:#ffe6f0;color:#a33f70}
+input,select,textarea{
+ border:1px solid var(--border);padding:12px;
+ border-radius:11px;font:inherit;max-width:100%;
 }
-
-.flash{
- background:linear-gradient(120deg,#f8e4eb,#e9efdf);
- border-radius:20px;
- min-height:180px;
- display:grid;
- place-items:center;
- text-align:center;
- font-size:23px;
- padding:25px;
- cursor:pointer;
-}
-
-input,textarea{
- padding:12px;
- border:1px solid #eadde2;
- border-radius:12px;
- font:inherit;
- max-width:100%;
-}
-
 textarea{width:100%}
-
-footer{
- text-align:center;
- padding:30px;
- color:#a08d94;
+a{color:#a83d70}
+.bar{height:11px;background:#f9e6ee;border-radius:20px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--pink);width:0}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.timer{font-size:65px;font-weight:900;color:var(--green);text-align:center}
+.flash{
+ min-height:190px;background:linear-gradient(130deg,#ffd9e9,#e6eddc);
+ border-radius:20px;display:grid;place-items:center;
+ text-align:center;padding:25px;font-size:23px;
+ font-weight:bold;cursor:pointer;
+}
+.item{padding:13px 0;border-bottom:1px solid var(--border)}
+.item:last-child{border:0}
+input[type=checkbox]{accent-color:var(--pink)}
+footer{text-align:center;padding:30px;color:var(--muted)}
+@media(max-width:600px){
+ header{padding:20px}
+ .timer{font-size:48px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-<h1>🍵 Matcha Study Club</h1>
-<p>YOUR COZY UTBK STUDY CORNER</p>
-<div>🌷 <span id="streak">0</span> DAY STREAK</div>
-<div>⭐ <span id="xp">0</span> XP</div>
+ <div class="logo">
+  🎀 Bianca Study Progress
+  <small>YOUR PERSONAL UTBK JOURNEY</small>
+ </div>
+ <div class="stats">
+  <div class="stat">⭐ <b id="xp">0</b> XP</div>
+  <div class="stat">🔥 <b id="streak">0</b> days</div>
+ </div>
 </header>
 
 <nav>
-<button class="active" onclick="show('home',this)">🏡 Home</button>
-<button onclick="show('reading',this)">📰 Reading</button>
-<button onclick="show('math',this)">➗ Math</button>
-<button onclick="show('flash',this)">🪄 Flashcards</button>
-<button onclick="show('timer',this)">⏳ Timer</button>
-<button onclick="show('reminder',this)">🌱 Reminder</button>
+ <button class="active" onclick="showPage('home',this)">🏡 Home</button>
+ <button onclick="showPage('hub',this)">🔗 Learning Hub</button>
+ <button onclick="showPage('materials',this)">📚 Materials</button>
+ <button onclick="showPage('reading',this)">📰 Reading</button>
+ <button onclick="showPage('math',this)">➗ Math</button>
+ <button onclick="showPage('flash',this)">🪄 Flashcards</button>
+ <button onclick="showPage('tryout',this)">📝 Tryout</button>
+ <button onclick="showPage('timer',this)">⏳ Focus Room</button>
+ <button onclick="showPage('planner',this)">🌱 Planner</button>
 </nav>
 
 <main>
 
 <!-- HOME -->
-
 <section id="home" class="page active">
+ <div class="hero">
+  <span class="tag">WELCOME TO YOUR STUDY SPACE</span>
+  <h1>Hi, welcome back! 🎀</h1>
+  <p>Small progress is still progress. Let's make today count!</p>
+  <button class="btn" onclick="showPage('timer')">Start studying →</button>
+ </div>
 
-<div class="hero">
-<h1>Little steps, big dreams! 🌷</h1>
-<p>Belajar sedikit hari ini tetap lebih baik daripada tidak memulai sama sekali.</p>
-<button onclick="show('timer')">Start studying →</button>
-</div>
+ <div class="grid">
+  <div class="card">
+   <p>⭐ Total Experience</p>
+   <div class="big" id="xpHome">0 XP</div>
+  </div>
+  <div class="card">
+   <p>🔥 Current Streak</p>
+   <div class="big" id="streakHome">0 days</div>
+  </div>
+  <div class="card">
+   <p>🌷 Daily Progress</p>
+   <div class="big" id="goalNumber">0/4</div>
+   <div class="bar"><span id="goalBar"></span></div>
+  </div>
+ </div>
 
-<div class="grid">
+ <div class="card">
+  <h2>Today's Checklist 🌸</h2>
+  <div id="goals">
+   <p><label><input type="checkbox"> Read one article</label></p>
+   <p><label><input type="checkbox"> Study mathematics</label></p>
+   <p><label><input type="checkbox"> Review flashcards</label></p>
+   <p><label><input type="checkbox"> Practice UTBK questions</label></p>
+  </div>
+  <p class="muted">Centang aktivitas yang sudah kamu selesaikan.</p>
+ </div>
 
-<div class="card">
-<h3>⭐ Total XP</h3>
-<div class="big" id="xpHome">0</div>
-</div>
+ <div class="card">
+  <h2>💌 A little reminder</h2>
+  <p>You don't have to be productive every minute. You just have to keep showing up.</p>
+ </div>
+</section>
 
-<div class="card">
-<h3>🔥 Study Streak</h3>
-<div class="big" id="streakHome">0</div>
-</div>
+<!-- LEARNING HUB -->
+<section id="hub" class="page">
+ <div class="hero">
+  <h1>My Learning Hub 🎀</h1>
+  <p>Your favorite learning platforms, all in one place.</p>
+ </div>
 
-<div class="card">
-<h3>🌸 Daily Goals</h3>
-<div class="big" id="progress">0/3</div>
-</div>
+ <div class="grid">
+  <div class="card">
+   <span class="tag">SELF STUDY</span>
+   <h2>🌷 SiBelajar Solo</h2>
+   <p>Tempat belajar mandiri, mengerjakan latihan, dan tryout.</p>
+   <a class="btn" href="https://sibelajar.id/" target="_blank" rel="noopener">Open SiBelajar →</a>
+  </div>
 
-</div>
+  <div class="card">
+   <span class="tag">LIVE CLASS</span>
+   <h2>🍵 SiBelajar Academy</h2>
+   <p>Tempat mengikuti live class, membuka materi, dan melihat aktivitas kelas.</p>
+   <a class="btn green" href="https://academy.sibelajar.id/" target="_blank" rel="noopener">Open Academy →</a>
+  </div>
+ </div>
 
-<div class="card">
-<h2>Today's Goals 🌼</h2>
-<label><input type="checkbox" class="goal"> Read one article</label><br><br>
-<label><input type="checkbox" class="goal"> Practice mathematics</label><br><br>
-<label><input type="checkbox" class="goal"> Review flashcards</label>
-</div>
+ <div class="card">
+  <h2>How to use your learning hub?</h2>
+  <ol>
+   <li>Gunakan SiBelajar Solo untuk latihan mandiri.</li>
+   <li>Gunakan Academy untuk mengikuti kelas tutor.</li>
+   <li>Catat hasil tryout di Bianca Study Progress.</li>
+   <li>Evaluasi materi yang perlu kamu ulangi.</li>
+  </ol>
+  <p class="muted">Shortcut ini membuka website asli di tab baru. Data akun dan nilai tidak otomatis disinkronkan.</p>
+ </div>
+</section>
 
+<!-- MATERIALS -->
+<section id="materials" class="page">
+ <div class="hero">
+  <h1>UTBK Materials Library 📚</h1>
+  <p>Choose a subject, learn the concept, and practice!</p>
+ </div>
+
+ <div class="card">
+  <h2>TES POTENSI SKOLASTIK</h2>
+  <div class="item">
+   <h3>01. Penalaran Umum (PU)</h3>
+   <p>Penalaran induktif, deduktif, dan kuantitatif.</p>
+   <span class="tag">Logic & Reasoning</span>
+  </div>
+  <div class="item">
+   <h3>02. Pengetahuan dan Pemahaman Umum (PPU)</h3>
+   <p>Makna kata, hubungan antarkalimat, konteks, dan pemahaman informasi.</p>
+  </div>
+  <div class="item">
+   <h3>03. Pemahaman Bacaan dan Menulis (PBM)</h3>
+   <p>Gagasan utama, struktur paragraf, kalimat efektif, dan penyuntingan.</p>
+  </div>
+  <div class="item">
+   <h3>04. Pengetahuan Kuantitatif (PK)</h3>
+   <p>Bilangan, aljabar, geometri, statistika, dan peluang.</p>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>TES LITERASI</h2>
+  <div class="item">
+   <h3>05. Literasi Bahasa Indonesia</h3>
+   <p>Memahami, menganalisis, dan mengevaluasi bacaan.</p>
+  </div>
+  <div class="item">
+   <h3>06. Literasi Bahasa Inggris</h3>
+   <p>Reading comprehension, vocabulary, inference, dan main idea.</p>
+  </div>
+  <div class="item">
+   <h3>07. Penalaran Matematika (PM)</h3>
+   <p>Model matematika, interpretasi data, pemecahan masalah kontekstual.</p>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>Free Learning Resources 🌱</h2>
+  <div class="item">
+   <b>Khan Academy</b>
+   <p>Matematika dari konsep dasar hingga lanjutan.</p>
+   <a href="https://www.khanacademy.org/math" target="_blank">Explore lessons →</a>
+  </div>
+  <div class="item">
+   <b>BBC Learning English</b>
+   <p>Vocabulary dan reading bahasa Inggris.</p>
+   <a href="https://www.bbc.co.uk/learningenglish" target="_blank">Explore lessons →</a>
+  </div>
+  <div class="item">
+   <b>Literasi dan berita Indonesia</b>
+   <p>Latihan memahami berbagai jenis bacaan.</p>
+   <a href="https://theconversation.com/id" target="_blank">Read articles →</a>
+  </div>
+ </div>
 </section>
 
 <!-- READING -->
-
 <section id="reading" class="page">
-
-<div class="hero">
-<h1>Daily Reading Club 📰</h1>
-<p>Train your reading comprehension every day!</p>
-</div>
-
-<div class="grid">
-
-<div class="card">
-<h2>🇮🇩 Bahasa Indonesia</h2>
-<h3>The Conversation Indonesia</h3>
-<p>Artikel sains, sosial, pendidikan, dan lingkungan.</p>
-<a href="https://theconversation.com/id" target="_blank">Read articles →</a>
-</div>
-
-<div class="card">
-<h2>🇬🇧 English</h2>
-<h3>BBC News</h3>
-<p>Practice English reading through international news.</p>
-<a href="https://www.bbc.com/news" target="_blank">Read articles →</a>
-</div>
-
-<div class="card">
-<h2>🌍 Science & Knowledge</h2>
-<h3>National Geographic</h3>
-<p>Explore science, nature, and the world.</p>
-<a href="https://www.nationalgeographic.com/" target="_blank">Explore →</a>
-</div>
-
-</div>
-
-<div class="card">
-<h2>Reading Journal ✍️</h2>
-<textarea id="notes" rows="6" placeholder="What did you learn today?"></textarea>
-<br><br>
-<button onclick="saveNotes()">Save Journal</button>
-</div>
-
+ <div class="hero">
+  <h1>Daily Reading Club 📰</h1>
+  <p>One article a day keeps your reading skills growing!</p>
+ </div>
+ <div class="grid">
+  <div class="card">
+   <h2>🇮🇩 Indonesian Reading</h2>
+   <div class="item">
+    <b>The Conversation Indonesia</b>
+    <p>Sains, sosial, lingkungan, dan pendidikan.</p>
+    <a href="https://theconversation.com/id" target="_blank">Read →</a>
+   </div>
+   <div class="item">
+    <b>BBC News Indonesia</b>
+    <p>Berita nasional dan internasional.</p>
+    <a href="https://www.bbc.com/indonesia" target="_blank">Read →</a>
+   </div>
+  </div>
+  <div class="card">
+   <h2>🇬🇧 English Reading</h2>
+   <div class="item">
+    <b>BBC News</b>
+    <p>Global news and current affairs.</p>
+    <a href="https://www.bbc.com/news" target="_blank">Read →</a>
+   </div>
+   <div class="item">
+    <b>National Geographic</b>
+    <p>Science, environment, and discoveries.</p>
+    <a href="https://www.nationalgeographic.com/" target="_blank">Read →</a>
+   </div>
+  </div>
+ </div>
+ <div class="card">
+  <h2>Reading Journal ✍️</h2>
+  <textarea id="journal" rows="7" placeholder="Main idea, supporting details, new vocabulary..."></textarea>
+  <button class="btn" onclick="saveJournal()">Save Journal</button>
+  <span id="journalMsg"></span>
+ </div>
 </section>
 
 <!-- MATH -->
-
 <section id="math" class="page">
-
-<div class="hero">
-<h1>Math Habit Lab ➗</h1>
-<p>Consistency is the secret. Practice a little every day!</p>
-</div>
-
-<div class="grid">
-
-<div class="card">
-<h3>01. Operasi Bilangan</h3>
-<p>Pecahan, persen, rasio, pangkat, akar.</p>
-</div>
-
-<div class="card">
-<h3>02. Aljabar</h3>
-<p>Persamaan, pertidaksamaan, dan fungsi.</p>
-</div>
-
-<div class="card">
-<h3>03. Barisan & Deret</h3>
-<p>Aritmetika, geometri, deret tak hingga.</p>
-</div>
-
-<div class="card">
-<h3>04. Statistika</h3>
-<p>Mean, median, modus, peluang.</p>
-</div>
-
-</div>
-
-<div class="card">
-<h2>Today's Math Session 🌱</h2>
-<input id="topic" placeholder="What topic did you study?">
-<button onclick="saveMath()">Complete Session +10 XP</button>
-<p id="mathMsg"></p>
-</div>
-
+ <div class="hero">
+  <h1>Math Corner ➗</h1>
+  <p>Math becomes easier with consistent practice.</p>
+ </div>
+ <div class="grid">
+  <div class="card"><h3>01. Bilangan</h3><p>Pecahan, desimal, persen, rasio, pangkat, akar.</p></div>
+  <div class="card"><h3>02. Aljabar</h3><p>Persamaan, pertidaksamaan, fungsi, dan pola.</p></div>
+  <div class="card"><h3>03. Geometri</h3><p>Bangun datar, ruang, luas, volume, dan pengukuran.</p></div>
+  <div class="card"><h3>04. Barisan & Deret</h3><p>Aritmetika, geometri, dan deret tak hingga.</p></div>
+  <div class="card"><h3>05. Statistika</h3><p>Mean, median, modus, interpretasi data.</p></div>
+  <div class="card"><h3>06. Peluang</h3><p>Kemungkinan kejadian dan kombinasi dasar.</p></div>
+ </div>
+ <div class="card">
+  <h2>Math Habit Tracker 🌷</h2>
+  <input id="mathTopic" placeholder="Topik yang dipelajari">
+  <button class="btn" onclick="completeMath()">Complete session +10 XP</button>
+  <p id="mathMessage"></p>
+ </div>
 </section>
 
 <!-- FLASHCARDS -->
 
 <section id="flash" class="page">
+ <div class="hero">
+  <h1>Flashcard Garden 🪄</h1>
+  <p>Little cards, big knowledge. Review something every day!</p>
+ </div>
 
-<div class="hero">
-<h1>Flashcard Garden 🪄</h1>
-<p>Tap the card to reveal the answer!</p>
-</div>
+ <div class="card">
+  <h2>Choose your subject 🎀</h2>
+  <select id="deckSelect" onchange="changeDeck()" style="width:100%">
+   <option value="all">All Subtests</option>
+   <option value="PU">PU - Penalaran Umum</option>
+   <option value="PPU">PPU - Pengetahuan Umum</option>
+   <option value="PBM">PBM - Pemahaman Bacaan</option>
+   <option value="PK">PK - Pengetahuan Kuantitatif</option>
+   <option value="SAINTEK">LIP - Saintek</option>
+   <option value="SOSHUM">LIP - Soshum</option>
+   <option value="LBE">LBE - Literasi Bahasa Inggris</option>
+   <option value="PM">PM - Penalaran Matematika</option>
+  </select>
+ </div>
 
-<div class="card">
-<div class="flash" id="flashcard" onclick="flip()">
-Apa rumus suku ke-n barisan aritmetika?
-</div>
-<br>
-<button onclick="prev()">← Previous</button>
-<button onclick="next()">Next →</button>
-</div>
+ <div class="card">
+  <div class="between">
+   <span class="tag" id="cardCategory">ALL SUBTESTS</span>
+   <span class="muted" id="cardCount">1/1</span>
+  </div>
 
+  <div class="flash" id="flashcard" onclick="flipCard()">
+   Tap to reveal!
+  </div>
+
+  <p class="muted" style="text-align:center">
+   Tap the card to reveal the answer 🌷
+  </p>
+
+  <div class="row" style="justify-content:center">
+   <button class="btn light" onclick="previousCard()">← Previous</button>
+   <button class="btn" onclick="nextCard()">Next →</button>
+   <button class="btn green" onclick="shuffleCards()">Shuffle</button>
+  </div>
+
+  <div class="row" style="justify-content:center;margin-top:15px">
+   <button class="btn light" onclick="markKnown()">✓ I know this!</button>
+   <button class="btn light" onclick="markReview()">↻ Review again</button>
+  </div>
+ </div>
+
+ <div class="grid">
+  <div class="card">
+   <h3>🌸 Mastered</h3>
+   <div class="big" id="masteredCount">0</div>
+  </div>
+  <div class="card">
+   <h3>📚 To Review</h3>
+   <div class="big" id="reviewCount">0</div>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>Add your own card ✍️</h2>
+  <select id="newCategory" style="width:100%">
+   <option value="PU">PU</option>
+   <option value="PPU">PPU</option>
+   <option value="PBM">PBM</option>
+   <option value="PK">PK</option>
+   <option value="SAINTEK">LIP Saintek</option>
+   <option value="SOSHUM">LIP Soshum</option>
+   <option value="LBE">LBE</option>
+   <option value="PM">PM</option>
+  </select>
+  <p>Question</p>
+  <textarea id="newQuestion" rows="2" placeholder="Write your question..."></textarea>
+  <p>Answer</p>
+  <textarea id="newAnswer" rows="2" placeholder="Write your answer..."></textarea>
+  <br><br>
+  <button class="btn" onclick="addCard()">Add Flashcard +</button>
+  <p id="addMessage" class="muted"></p>
+ </div>
+</section>
+
+<!-- TRYOUT -->
+<section id="tryout" class="page">
+ <div class="hero">
+  <h1>Tryout Tracker 📝</h1>
+  <p>Every tryout is an opportunity to learn something new.</p>
+ </div>
+ <div class="card">
+  <h2>Record your tryout</h2>
+  <p>Tanggal</p>
+  <input type="date" id="tryDate">
+  <p>Nama tryout / platform</p>
+  <input id="tryName" placeholder="Contoh: Tryout Minggu 1">
+  <p>Skor (opsional)</p>
+  <input type="number" id="tryScore" placeholder="Skor">
+  <p>Evaluasi</p>
+  <textarea id="tryNotes" rows="3" placeholder="Materi yang masih perlu diperbaiki..."></textarea>
+  <br><br>
+  <button class="btn" onclick="addTryout()">Save tryout</button>
+ </div>
+ <div class="card">
+  <h2>My Tryout History 🌸</h2>
+  <div id="tryHistory"></div>
+ </div>
 </section>
 
 <!-- TIMER -->
-
 <section id="timer" class="page">
-
-<div class="hero">
-<h1>Focus Café ⏳</h1>
-<p>Your little productive corner.</p>
-
-<div class="timer" id="clock">25:00</div>
-
-<div style="text-align:center">
-<button onclick="startTimer()">Start</button>
-<button onclick="pauseTimer()">Pause</button>
-<button onclick="resetTimer()">Reset</button>
-</div>
-
-<br>
-
-<div style="text-align:center">
-<button onclick="setTime(15)">15 min</button>
-<button onclick="setTime(25)">25 min</button>
-<button onclick="setTime(45)">45 min</button>
-</div>
-
-</div>
-
+ <div class="hero">
+  <h1>Focus Room ⏳</h1>
+  <p>Take a deep breath. One task at a time.</p>
+ </div>
+ <div class="card">
+  <div class="timer" id="clock">25:00</div>
+  <div class="row" style="justify-content:center">
+   <button class="btn" onclick="startTimer()">Start</button>
+   <button class="btn light" onclick="pauseTimer()">Pause</button>
+   <button class="btn green" onclick="resetTimer()">Reset</button>
+  </div>
+  <br>
+  <div class="row" style="justify-content:center">
+   <button class="btn light" onclick="setTimer(15)">15 min</button>
+   <button class="btn light" onclick="setTimer(25)">25 min</button>
+   <button class="btn light" onclick="setTimer(45)">45 min</button>
+  </div>
+  <p class="muted" style="text-align:center">Finish a session to earn 10 XP.</p>
+ </div>
 </section>
 
-<!-- REMINDER -->
-
-<section id="reminder" class="page">
-
-<div class="hero">
-<h1>Gentle Reminder 🌱</h1>
-<p>Build your study routine, one day at a time.</p>
-</div>
-
-<div class="card">
-<h2>Daily Reminder</h2>
-<input type="time" id="reminderTime">
-<button onclick="setReminder()">Save Reminder</button>
-<p id="reminderMsg"></p>
-</div>
-
-<div class="card">
-<h2>🎯 Tryout Tracker</h2>
-<input type="date" id="tryDate">
-<input id="tryName" placeholder="Tryout name">
-<button onclick="addTryout()">Add Tryout</button>
-<ul id="tryList"></ul>
-</div>
-
+<!-- PLANNER -->
+<section id="planner" class="page">
+ <div class="hero">
+  <h1>Study Planner 🌱</h1>
+  <p>Make a routine that works for you.</p>
+ </div>
+ <div class="card">
+  <h2>Daily Reminder</h2>
+  <p>Choose your study time:</p>
+  <input type="time" id="reminderTime">
+  <button class="btn" onclick="saveReminder()">Save reminder</button>
+  <p class="muted" id="reminderMessage"></p>
+ </div>
+ <div class="card">
+  <h2>Weekly Study Plan 📅</h2>
+  <input type="date" id="planDate">
+  <input id="planTask" placeholder="Contoh: Review materi PK">
+  <button class="btn" onclick="addPlan()">Add task</button>
+  <div id="planList"></div>
+ </div>
 </section>
 
 </main>
 
 <footer>
-Made with matcha & little dreams 🍵🌷
-<br>
-Progress over perfection.
+ 🎀 Bianca Study Progress · Made with love for your future self.
+ <br>Consistency over perfection.
 </footer>
 
 <script>
+// STORAGE
+const getData=(key,def)=>JSON.parse(localStorage.getItem(key)??JSON.stringify(def));
+let xp=getData('bsp_xp',0);
+let streak=getData('bsp_streak',0);
+let lastStudy=getData('bsp_last','');
+
+function store(key,value){
+ localStorage.setItem(key,JSON.stringify(value));
+}
+function updateStats(){
+ document.getElementById('xp').textContent=xp;
+ document.getElementById('xpHome').textContent=xp+' XP';
+ document.getElementById('streak').textContent=streak;
+ document.getElementById('streakHome').textContent=streak+' days';
+ store('bsp_xp',xp);
+ store('bsp_streak',streak);
+}
+function award(){
+ const today=new Date().toLocaleDateString('en-CA');
+ if(lastStudy!==today){
+  const yesterday=new Date();
+  yesterday.setDate(yesterday.getDate()-1);
+  streak=lastStudy===yesterday.toLocaleDateString('en-CA')?streak+1:1;
+  lastStudy=today;
+  store('bsp_last',lastStudy);
+ }
+ xp+=10;
+ updateStats();
+}
 
 // NAVIGATION
-
-function show(id,btn){
+function showPage(id,btn){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  document.getElementById(id).classList.add('active');
-
  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-
  if(btn)btn.classList.add('active');
 }
 
-// DATA
-
-let xp=Number(localStorage.getItem('xp')||0);
-let streak=Number(localStorage.getItem('streak')||0);
-
-function update(){
- document.getElementById('xp').innerText=xp;
- document.getElementById('xpHome').innerText=xp;
- document.getElementById('streak').innerText=streak;
- document.getElementById('streakHome').innerText=streak;
-
- localStorage.setItem('xp',xp);
- localStorage.setItem('streak',streak);
-}
-
-function award(){
- xp+=10;
- update();
-}
-
-update();
-
 // DAILY GOALS
-
-let goals=document.querySelectorAll('.goal');
-
-goals.forEach((g,i)=>{
- g.checked=localStorage.getItem('goal'+i)==='true';
-
- g.addEventListener('change',()=>{
- localStorage.setItem('goal'+i,g.checked);
- updateGoals();
+const goalBoxes=[...document.querySelectorAll('#goals input')];
+goalBoxes.forEach((box,i)=>{
+ box.checked=getData('bsp_goal_'+i,false);
+ box.addEventListener('change',()=>{
+  store('bsp_goal_'+i,box.checked);
+  updateGoals();
  });
 });
-
 function updateGoals(){
- let count=0;
- goals.forEach(g=>{if(g.checked)count++});
- document.getElementById('progress').innerText=count+'/3';
+ const count=goalBoxes.filter(b=>b.checked).length;
+ document.getElementById('goalNumber').textContent=count+'/4';
+ document.getElementById('goalBar').style.width=(count/4*100)+'%';
 }
-
 updateGoals();
 
 // JOURNAL
-
-document.getElementById('notes').value=localStorage.getItem('notes')||'';
-
-function saveNotes(){
- localStorage.setItem('notes',document.getElementById('notes').value);
- alert('Journal saved! 🌷');
+document.getElementById('journal').value=localStorage.getItem('bsp_journal')||'';
+function saveJournal(){
+ localStorage.setItem('bsp_journal',document.getElementById('journal').value);
+ document.getElementById('journalMsg').textContent=' ✓ Saved!';
 }
 
 // MATH
-
-function saveMath(){
- let topic=document.getElementById('topic').value;
-
+function completeMath(){
+ const topic=document.getElementById('mathTopic').value.trim();
  if(!topic)return alert('Write your topic first!');
-
  award();
-
- document.getElementById('mathMsg').innerText=
- 'Amazing! You studied '+topic+' 🌱';
-
- document.getElementById('topic').value='';
+ document.getElementById('mathMessage').textContent='Great job studying '+topic+'! +10 XP';
+ document.getElementById('mathTopic').value='';
 }
 
-// FLASHCARDS
 
-let cards=[
- ['Apa rumus suku ke-n barisan aritmetika?','Un = a + (n-1)b'],
- ['Apa rumus suku ke-n geometri?','Un = a × r^(n-1)'],
- ['Apa arti 25%?','25/100 = 1/4'],
- ['Apa itu median?','Nilai tengah setelah data diurutkan.'],
- ['Apa rumus rata-rata?','Jumlah seluruh data dibagi banyak data.'],
- ['Apa itu peluang?','Perbandingan kejadian yang diinginkan dengan seluruh kemungkinan.'],
- ['Berapa 3/4 + 1/4?','Hasilnya 1.'],
- ['Jika x+5=12, berapa x?','x = 7.']
+const defaultCards = [
+ // PU
+ {cat:'PU',q:'Apa itu penalaran deduktif?',a:'Menarik kesimpulan khusus dari premis atau aturan umum.'},
+ {cat:'PU',q:'Apa itu penalaran induktif?',a:'Menarik kesimpulan umum dari sejumlah fakta khusus.'},
+ {cat:'PU',q:'Apa fungsi silogisme?',a:'Menguji hubungan logis antara premis dan kesimpulan.'},
+
+ // PPU
+ {cat:'PPU',q:'Apa itu sinonim?',a:'Kata yang memiliki makna sama atau hampir sama.'},
+ {cat:'PPU',q:'Apa itu antonim?',a:'Kata yang memiliki makna berlawanan.'},
+ {cat:'PPU',q:'Apa itu makna kontekstual?',a:'Makna kata berdasarkan konteks penggunaannya.'},
+
+ // PBM
+ {cat:'PBM',q:'Apa itu gagasan utama?',a:'Ide pokok yang menjadi inti pembahasan paragraf.'},
+ {cat:'PBM',q:'Apa ciri kalimat efektif?',a:'Jelas, hemat, logis, dan sesuai kaidah bahasa.'},
+ {cat:'PBM',q:'Apa fungsi konjungsi?',a:'Menghubungkan kata, frasa, klausa, atau kalimat.'},
+
+ // PK
+ {cat:'PK',q:'25% sama dengan pecahan berapa?',a:'1/4 atau 0,25.'},
+ {cat:'PK',q:'Rumus suku ke-n aritmetika?',a:'Un = a + (n - 1)b.'},
+ {cat:'PK',q:'Apa rumus rata-rata?',a:'Jumlah seluruh data dibagi banyak data.'},
+
+ // LIP SAINTEK
+ {cat:'SAINTEK',q:'Apa fungsi mitokondria?',a:'Tempat utama berlangsungnya respirasi sel untuk menghasilkan ATP.'},
+ {cat:'SAINTEK',q:'Apa itu fotosintesis?',a:'Proses tumbuhan mengubah energi cahaya menjadi energi kimia.'},
+ {cat:'SAINTEK',q:'Apa fungsi DNA?',a:'Menyimpan informasi genetik organisme.'},
+
+ // LIP SOSHUM
+ {cat:'SOSHUM',q:'Apa itu inflasi?',a:'Kenaikan harga barang dan jasa secara umum dan berkelanjutan.'},
+ {cat:'SOSHUM',q:'Apa itu urbanisasi?',a:'Perpindahan penduduk dari desa menuju kota.'},
+ {cat:'SOSHUM',q:'Apa itu interaksi sosial?',a:'Hubungan timbal balik antarindividu atau kelompok.'},
+
+ // LBE
+ {cat:'LBE',q:'What is the main idea?',a:'The central point or message of a passage.'},
+ {cat:'LBE',q:'What does inference mean?',a:'A conclusion drawn from clues and evidence.'},
+ {cat:'LBE',q:'What is a synonym?',a:'A word with the same or similar meaning.'},
+
+ // PM
+ {cat:'PM',q:'Apa langkah awal menyelesaikan soal kontekstual?',a:'Identifikasi informasi penting dan tentukan apa yang ditanyakan.'},
+ {cat:'PM',q:'Bagaimana menghitung persentase?',a:'Bagian dibagi keseluruhan, lalu dikalikan 100%.'},
+ {cat:'PM',q:'Apa fungsi tabel dan grafik?',a:'Menyajikan data agar pola dan informasi mudah dianalisis.'}
 ];
 
-let index=0;
+let cards = [
+ ...getData('bsp_custom_cards',[]),
+ ...defaultCards
+];
+
+let currentCards=[];
+let cardIndex=0;
 let flipped=false;
+let mastered=getData('bsp_mastered',[]);
+let review=getData('bsp_review',[]);
 
-function draw(){
- document.getElementById('flashcard').innerText=
- flipped?cards[index][1]:cards[index][0];
+function changeDeck(){
+ const category=document.getElementById('deckSelect').value;
+
+ currentCards=category==='all'
+ ? [...cards]
+ : cards.filter(c=>c.cat===category);
+
+ cardIndex=0;
+ flipped=false;
+ drawCard();
 }
 
-function flip(){
+function drawCard(){
+ if(!currentCards.length){
+  document.getElementById('flashcard').textContent='No cards yet!';
+  document.getElementById('cardCount').textContent='0/0';
+  return;
+ }
+
+ const c=currentCards[cardIndex];
+
+ document.getElementById('flashcard').textContent=
+ flipped?c.a:c.q;
+
+ document.getElementById('cardCount').textContent=
+ (cardIndex+1)+'/'+currentCards.length;
+
+ document.getElementById('cardCategory').textContent=c.cat;
+
+ document.getElementById('masteredCount').textContent=mastered.length;
+ document.getElementById('reviewCount').textContent=review.length;
+}
+
+function flipCard(){
+ if(!currentCards.length)return;
  flipped=!flipped;
- draw();
+ drawCard();
 }
 
-function next(){
- index=(index+1)%cards.length;
+function nextCard(){
+ if(!currentCards.length)return;
+ cardIndex=(cardIndex+1)%currentCards.length;
  flipped=false;
- draw();
+ drawCard();
 }
 
-function prev(){
- index=(index-1+cards.length)%cards.length;
+function previousCard(){
+ if(!currentCards.length)return;
+ cardIndex=(cardIndex-1+currentCards.length)%currentCards.length;
  flipped=false;
- draw();
+ drawCard();
 }
 
-draw();
-
-// TIMER
-
-let remaining=1500;
-let timer=null;
-
-function display(){
- let m=Math.floor(remaining/60);
- let s=remaining%60;
-
- document.getElementById('clock').innerText=
- String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+function shuffleCards(){
+ currentCards.sort(()=>Math.random()-.5);
+ cardIndex=0;
+ flipped=false;
+ drawCard();
 }
 
-function setTime(m){
- clearInterval(timer);
- timer=null;
- remaining=m*60;
- display();
+function markKnown(){
+ if(!currentCards.length)return;
+ const q=currentCards[cardIndex].q;
+ if(!mastered.includes(q))mastered.push(q);
+ review=review.filter(x=>x!==q);
+ store('bsp_mastered',mastered);
+ store('bsp_review',review);
+ drawCard();
 }
 
-function startTimer(){
- if(timer)return;
+function markReview(){
+ if(!currentCards.length)return;
+ const q=currentCards[cardIndex].q;
+ if(!review.includes(q))review.push(q);
+ mastered=mastered.filter(x=>x!==q);
+ store('bsp_mastered',mastered);
+ store('bsp_review',review);
+ drawCard();
+}
 
- timer=setInterval(()=>{
- remaining--;
- display();
+function addCard(){
+ const cat=document.getElementById('newCategory').value;
+ const q=document.getElementById('newQuestion').value.trim();
+ const a=document.getElementById('newAnswer').value.trim();
 
- if(remaining<=0){
- clearInterval(timer);
- timer=null;
- award();
- alert('Study session complete! +10 XP 🌷');
+ if(!q||!a){
+  document.getElementById('addMessage').textContent='Fill both fields first!';
+  return;
  }
- },1000);
+
+ const custom=getData('bsp_custom_cards',[]);
+ custom.push({cat,q,a});
+ store('bsp_custom_cards',custom);
+
+ cards.push({cat,q,a});
+ document.getElementById('newQuestion').value='';
+ document.getElementById('newAnswer').value='';
+ document.getElementById('addMessage').textContent='Card added successfully! 🎀';
+
+ changeDeck();
 }
 
-function pauseTimer(){
- clearInterval(timer);
- timer=null;
+changeDeck();
+
+// TRYOUT
+let tryouts=getData('bsp_tryouts',[]);
+function safeText(text){
+ const el=document.createElement('span');
+ el.textContent=text;
+ return el.innerHTML;
 }
-
-function resetTimer(){
- pauseTimer();
- remaining=1500;
- display();
-}
-
-// REMINDER
-
-function setReminder(){
- let t=document.getElementById('reminderTime').value;
-
- if(!t)return alert('Choose a time first!');
-
- localStorage.setItem('reminder',t);
-
- document.getElementById('reminderMsg').innerText=
- 'Reminder saved for '+t+' 🌷';
-
- if('Notification' in window){
- Notification.requestPermission();
- }
-}
-
-setInterval(()=>{
- let t=localStorage.getItem('reminder');
- if(!t)return;
-
- let now=new Date();
- let current=
- String(now.getHours()).padStart(2,'0')+':'+
- String(now.getMinutes()).padStart(2,'0');
-
- let key=now.toDateString()+current;
-
- if(current===t && localStorage.getItem('lastReminder')!==key){
- localStorage.setItem('lastReminder',key);
-
- if(Notification.permission==='granted'){
- new Notification('Matcha Study Club 🌷',{
- body:'Time to study UTBK!'
- });
- }else{
- alert('Time to study UTBK! 🌷');
- }
- }
-},20000);
-
-// TRYOUT TRACKER
-
-let tryouts=JSON.parse(localStorage.getItem('tryouts')||'[]');
-
 function renderTryouts(){
- document.getElementById('tryList').innerHTML='';
-
+ const box=document.getElementById('tryHistory');
+ box.innerHTML='';
  tryouts.forEach(t=>{
- let li=document.createElement('li');
- li.textContent=t.date+' — '+t.name;
- document.getElementById('tryList').appendChild(li);
+  const div=document.createElement('div');
+  div.className='item';
+  div.innerHTML='<b>'+safeText(t.name)+'</b><p>'+safeText(t.date)+' · Skor: '+safeText(t.score||'-')+'</p><p>'+safeText(t.notes||'Belum ada evaluasi.')+'</p>';
+  box.appendChild(div);
  });
 }
-
 function addTryout(){
- let date=document.getElementById('tryDate').value;
- let name=document.getElementById('tryName').value;
-
- if(!date||!name)return alert('Complete both fields!');
-
- tryouts.push({date,name});
-
- localStorage.setItem('tryouts',JSON.stringify(tryouts));
-
+ const date=document.getElementById('tryDate').value;
+ const name=document.getElementById('tryName').value.trim();
+ const score=document.getElementById('tryScore').value;
+ const notes=document.getElementById('tryNotes').value.trim();
+ if(!date||!name)return alert('Isi tanggal dan nama tryout.');
+ tryouts.push({date,name,score,notes});
+ tryouts.sort((a,b)=>b.date.localeCompare(a.date));
+ store('bsp_tryouts',tryouts);
  renderTryouts();
+ ['tryName','tryScore','tryNotes'].forEach(id=>document.getElementById(id).value='');
 }
-
 renderTryouts();
 
+// TIMER
+let total=1500,remaining=1500,interval=null;
+function showClock(){
+ document.getElementById('clock').textContent=
+ String(Math.floor(remaining/60)).padStart(2,'0')+':'+
+ String(remaining%60).padStart(2,'0');
+}
+function setTimer(minutes){
+ pauseTimer();
+ total=minutes*60;
+ remaining=total;
+ showClock();
+}
+function startTimer(){
+ if(interval)return;
+ interval=setInterval(()=>{
+  remaining--;
+  showClock();
+  if(remaining<=0){
+   pauseTimer();
+   award();
+   alert('Session complete! +10 XP 🌷 Take a break.');
+   remaining=total;
+   showClock();
+  }
+ },1000);
+}
+function pauseTimer(){clearInterval(interval);interval=null;}
+function resetTimer(){pauseTimer();remaining=total;showClock();}
+showClock();
+
+// REMINDER
+function saveReminder(){
+ const time=document.getElementById('reminderTime').value;
+ if(!time)return alert('Choose a time first.');
+ store('bsp_reminder',time);
+ document.getElementById('reminderMessage').textContent=
+ 'Reminder saved for '+time+'. Keep this page open.';
+ if('Notification' in window)Notification.requestPermission();
+}
+function checkReminder(){
+ const time=getData('bsp_reminder','');
+ if(!time)return;
+ const now=new Date();
+ const current=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+ const key=now.toDateString()+current;
+ if(current===time && localStorage.getItem('bsp_last_reminder')!==key){
+  localStorage.setItem('bsp_last_reminder',key);
+  if('Notification' in window && Notification.permission==='granted'){
+   new Notification('Bianca Study Progress 🎀',{body:'Time for a little study session!'});
+  }else{
+   alert('Time for a little study session! 🎀');
+  }
+ }
+}
+setInterval(checkReminder,20000);
+
+// PLANNER
+let plans=getData('bsp_plans',[]);
+function renderPlans(){
+ const box=document.getElementById('planList');
+ box.innerHTML='';
+ plans.forEach((p,i)=>{
+  const div=document.createElement('div');
+  div.className='item';
+  const label=document.createElement('label');
+  const checkbox=document.createElement('input');
+  checkbox.type='checkbox';
+  checkbox.checked=p.done;
+  checkbox.addEventListener('change',()=>{
+   plans[i].done=checkbox.checked;
+   store('bsp_plans',plans);
+  });
+  label.appendChild(checkbox);
+  label.append(' '+p.date+' — '+p.task);
+  div.appendChild(label);
+  box.appendChild(div);
+ });
+}
+function addPlan(){
+ const date=document.getElementById('planDate').value;
+ const task=document.getElementById('planTask').value.trim();
+ if(!date||!task)return alert('Complete date and task first.');
+ plans.push({date,task,done:false});
+ plans.sort((a,b)=>a.date.localeCompare(b.date));
+ store('bsp_plans',plans);
+ document.getElementById('planTask').value='';
+ renderPlans();
+}
+renderPlans();
+updateStats();
 </script>
 </body>
 </html>

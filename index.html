@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bianca Study Progress 🍓</title>
+<title>Bianca Study Progress ⋆˚✿🍒𐙚⋆˚</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&family=Quicksand:wght@500;600;700&display=swap');
 
@@ -156,7 +156,7 @@ th{color:#657957}
 <div class="app">
 <header class="topbar">
   <div class="brand">
-    <div class="logo">🍓</div>
+    <div class="logo">⋆˚✿🍒𐙚⋆˚</div>
     <div>
       <h1>Bianca Study Progress</h1>
       <p>little steps, big dreams ✿</p>
@@ -756,6 +756,7 @@ function addCard(){
 drawCard();
 
 /* TRYOUT */
+  /* TRYOUT */
 const tryoutSubjects=[
  'PU','PPU','PBM','PK','LBI','LBE','PM'
 ];
@@ -829,6 +830,43 @@ function addTryout(){
  addXP(10);
  renderTryouts();
 }
+
+function deleteTryout(i){
+ const list=getData('tryouts',[]);
+ list.splice(i,1);
+ store('tryouts',list);
+ renderTryouts();
+}
+
+function renderTryouts(){
+ const list=getData('tryouts',[]);
+ $('tryoutEmpty').style.display=list.length?'none':'block';
+
+ $('tryoutRows').innerHTML=list.map((x,i)=>{
+  const avg=x.average!==undefined&&x.average!==null
+   ?Number(x.average).toFixed(2)
+   :x.score!==undefined?escapeHTML(x.score):'Belum lengkap';
+
+  return `<tr>
+   <td>${escapeHTML(x.date)}</td>
+   <td>
+    <b>${escapeHTML(x.name)}</b>
+    <details style="margin-top:5px">
+     <summary style="cursor:pointer;color:var(--muted)">Lihat skor subtes</summary>
+     <small>${tryoutSubjects.map(s=>
+      `${s}: ${x.scores&&x.scores[s]!==null&&x.scores[s]!==undefined
+       ?escapeHTML(x.scores[s]):'—'}`
+     ).join(' · ')}</small>
+    </details>
+   </td>
+   <td><b>${avg}</b></td>
+   <td>${escapeHTML(x.note||'—')}</td>
+   <td><button class="btn pink small" onclick="deleteTryout(${i})">×</button></td>
+  </tr>`;
+ }).join('');
+}
+
+renderTryouts();
 
 function deleteTryout(i){
  const list=getData('tryouts',[]);

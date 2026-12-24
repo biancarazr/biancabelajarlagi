@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matcha Study Club 🌷</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:'Trebuchet MS',sans-serif;
+ background:#fffaf8;
+ color:#65545a;
+}
+
+header{
+ background:linear-gradient(120deg,#f7dfe8,#e5eddc);
+ padding:25px;
+ text-align:center;
+}
+
+header h1{
+ color:#81586a;
+ margin:0;
+ font-size:30px;
+}
+
+header p{letter-spacing:2px;font-size:12px}
+
+nav{
+ display:flex;
+ gap:8px;
+ justify-content:center;
+ flex-wrap:wrap;
+ padding:15px;
+ background:white;
+ position:sticky;
+ top:0;
+}
+
+button{
+ border:0;
+ padding:11px 16px;
+ border-radius:14px;
+ background:#f5e6eb;
+ color:#81586a;
+ cursor:pointer;
+ font-weight:bold;
+}
+
+button:hover{background:#dce8ce}
+
+.active{background:#71845e;color:white}
+
+main{
+ max-width:1000px;
+ margin:25px auto;
+ padding:15px;
+}
+
+.page{display:none}
+.page.active{display:block}
+
+.hero,.card{
+ background:white;
+ border-radius:22px;
+ padding:25px;
+ margin-bottom:18px;
+ box-shadow:0 5px 20px #00000008;
+}
+
+.hero{
+ background:linear-gradient(120deg,#f8e4eb,#e9efdf);
+}
+
+h2,h3{color:#81586a}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:15px;
+}
+
+.big{
+ font-size:30px;
+ color:#71845e;
+ font-weight:bold;
+}
+
+.muted{color:#a08d94}
+
+.timer{
+ font-size:65px;
+ color:#71845e;
+ font-weight:bold;
+ text-align:center;
+}
+
+.flash{
+ background:linear-gradient(120deg,#f8e4eb,#e9efdf);
+ border-radius:20px;
+ min-height:180px;
+ display:grid;
+ place-items:center;
+ text-align:center;
+ font-size:23px;
+ padding:25px;
+ cursor:pointer;
+}
+
+input,textarea{
+ padding:12px;
+ border:1px solid #eadde2;
+ border-radius:12px;
+ font:inherit;
+ max-width:100%;
+}
+
+textarea{width:100%}
+
+footer{
+ text-align:center;
+ padding:30px;
+ color:#a08d94;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🍵 Matcha Study Club</h1>
+<p>YOUR COZY UTBK STUDY CORNER</p>
+<div>🌷 <span id="streak">0</span> DAY STREAK</div>
+<div>⭐ <span id="xp">0</span> XP</div>
+</header>
+
+<nav>
+<button class="active" onclick="show('home',this)">🏡 Home</button>
+<button onclick="show('reading',this)">📰 Reading</button>
+<button onclick="show('math',this)">➗ Math</button>
+<button onclick="show('flash',this)">🪄 Flashcards</button>
+<button onclick="show('timer',this)">⏳ Timer</button>
+<button onclick="show('reminder',this)">🌱 Reminder</button>
+</nav>
+
+<main>
+
+<!-- HOME -->
+
+<section id="home" class="page active">
+
+<div class="hero">
+<h1>Little steps, big dreams! 🌷</h1>
+<p>Belajar sedikit hari ini tetap lebih baik daripada tidak memulai sama sekali.</p>
+<button onclick="show('timer')">Start studying →</button>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>⭐ Total XP</h3>
+<div class="big" id="xpHome">0</div>
+</div>
+
+<div class="card">
+<h3>🔥 Study Streak</h3>
+<div class="big" id="streakHome">0</div>
+</div>
+
+<div class="card">
+<h3>🌸 Daily Goals</h3>
+<div class="big" id="progress">0/3</div>
+</div>
+
+</div>
+
+<div class="card">
+<h2>Today's Goals 🌼</h2>
+<label><input type="checkbox" class="goal"> Read one article</label><br><br>
+<label><input type="checkbox" class="goal"> Practice mathematics</label><br><br>
+<label><input type="checkbox" class="goal"> Review flashcards</label>
+</div>
+
+</section>
+
+<!-- READING -->
+
+<section id="reading" class="page">
+
+<div class="hero">
+<h1>Daily Reading Club 📰</h1>
+<p>Train your reading comprehension every day!</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h2>🇮🇩 Bahasa Indonesia</h2>
+<h3>The Conversation Indonesia</h3>
+<p>Artikel sains, sosial, pendidikan, dan lingkungan.</p>
+<a href="https://theconversation.com/id" target="_blank">Read articles →</a>
+</div>
+
+<div class="card">
+<h2>🇬🇧 English</h2>
+<h3>BBC News</h3>
+<p>Practice English reading through international news.</p>
+<a href="https://www.bbc.com/news" target="_blank">Read articles →</a>
+</div>
+
+<div class="card">
+<h2>🌍 Science & Knowledge</h2>
+<h3>National Geographic</h3>
+<p>Explore science, nature, and the world.</p>
+<a href="https://www.nationalgeographic.com/" target="_blank">Explore →</a>
+</div>
+
+</div>
+
+<div class="card">
+<h2>Reading Journal ✍️</h2>
+<textarea id="notes" rows="6" placeholder="What did you learn today?"></textarea>
+<br><br>
+<button onclick="saveNotes()">Save Journal</button>
+</div>
+
+</section>
+
+<!-- MATH -->
+
+<section id="math" class="page">
+
+<div class="hero">
+<h1>Math Habit Lab ➗</h1>
+<p>Consistency is the secret. Practice a little every day!</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>01. Operasi Bilangan</h3>
+<p>Pecahan, persen, rasio, pangkat, akar.</p>
+</div>
+
+<div class="card">
+<h3>02. Aljabar</h3>
+<p>Persamaan, pertidaksamaan, dan fungsi.</p>
+</div>
+
+<div class="card">
+<h3>03. Barisan & Deret</h3>
+<p>Aritmetika, geometri, deret tak hingga.</p>
+</div>
+
+<div class="card">
+<h3>04. Statistika</h3>
+<p>Mean, median, modus, peluang.</p>
+</div>
+
+</div>
+
+<div class="card">
+<h2>Today's Math Session 🌱</h2>
+<input id="topic" placeholder="What topic did you study?">
+<button onclick="saveMath()">Complete Session +10 XP</button>
+<p id="mathMsg"></p>
+</div>
+
+</section>
+
+<!-- FLASHCARDS -->
+
+<section id="flash" class="page">
+
+<div class="hero">
+<h1>Flashcard Garden 🪄</h1>
+<p>Tap the card to reveal the answer!</p>
+</div>
+
+<div class="card">
+<div class="flash" id="flashcard" onclick="flip()">
+Apa rumus suku ke-n barisan aritmetika?
+</div>
+<br>
+<button onclick="prev()">← Previous</button>
+<button onclick="next()">Next →</button>
+</div>
+
+</section>
+
+<!-- TIMER -->
+
+<section id="timer" class="page">
+
+<div class="hero">
+<h1>Focus Café ⏳</h1>
+<p>Your little productive corner.</p>
+
+<div class="timer" id="clock">25:00</div>
+
+<div style="text-align:center">
+<button onclick="startTimer()">Start</button>
+<button onclick="pauseTimer()">Pause</button>
+<button onclick="resetTimer()">Reset</button>
+</div>
+
+<br>
+
+<div style="text-align:center">
+<button onclick="setTime(15)">15 min</button>
+<button onclick="setTime(25)">25 min</button>
+<button onclick="setTime(45)">45 min</button>
+</div>
+
+</div>
+
+</section>
+
+<!-- REMINDER -->
+
+<section id="reminder" class="page">
+
+<div class="hero">
+<h1>Gentle Reminder 🌱</h1>
+<p>Build your study routine, one day at a time.</p>
+</div>
+
+<div class="card">
+<h2>Daily Reminder</h2>
+<input type="time" id="reminderTime">
+<button onclick="setReminder()">Save Reminder</button>
+<p id="reminderMsg"></p>
+</div>
+
+<div class="card">
+<h2>🎯 Tryout Tracker</h2>
+<input type="date" id="tryDate">
+<input id="tryName" placeholder="Tryout name">
+<button onclick="addTryout()">Add Tryout</button>
+<ul id="tryList"></ul>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+Made with matcha & little dreams 🍵🌷
+<br>
+Progress over perfection.
+</footer>
+
+<script>
+
+// NAVIGATION
+
+function show(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+
+ if(btn)btn.classList.add('active');
+}
+
+// DATA
+
+let xp=Number(localStorage.getItem('xp')||0);
+let streak=Number(localStorage.getItem('streak')||0);
+
+function update(){
+ document.getElementById('xp').innerText=xp;
+ document.getElementById('xpHome').innerText=xp;
+ document.getElementById('streak').innerText=streak;
+ document.getElementById('streakHome').innerText=streak;
+
+ localStorage.setItem('xp',xp);
+ localStorage.setItem('streak',streak);
+}
+
+function award(){
+ xp+=10;
+ update();
+}
+
+update();
+
+// DAILY GOALS
+
+let goals=document.querySelectorAll('.goal');
+
+goals.forEach((g,i)=>{
+ g.checked=localStorage.getItem('goal'+i)==='true';
+
+ g.addEventListener('change',()=>{
+ localStorage.setItem('goal'+i,g.checked);
+ updateGoals();
+ });
+});
+
+function updateGoals(){
+ let count=0;
+ goals.forEach(g=>{if(g.checked)count++});
+ document.getElementById('progress').innerText=count+'/3';
+}
+
+updateGoals();
+
+// JOURNAL
+
+document.getElementById('notes').value=localStorage.getItem('notes')||'';
+
+function saveNotes(){
+ localStorage.setItem('notes',document.getElementById('notes').value);
+ alert('Journal saved! 🌷');
+}
+
+// MATH
+
+function saveMath(){
+ let topic=document.getElementById('topic').value;
+
+ if(!topic)return alert('Write your topic first!');
+
+ award();
+
+ document.getElementById('mathMsg').innerText=
+ 'Amazing! You studied '+topic+' 🌱';
+
+ document.getElementById('topic').value='';
+}
+
+// FLASHCARDS
+
+let cards=[
+ ['Apa rumus suku ke-n barisan aritmetika?','Un = a + (n-1)b'],
+ ['Apa rumus suku ke-n geometri?','Un = a × r^(n-1)'],
+ ['Apa arti 25%?','25/100 = 1/4'],
+ ['Apa itu median?','Nilai tengah setelah data diurutkan.'],
+ ['Apa rumus rata-rata?','Jumlah seluruh data dibagi banyak data.'],
+ ['Apa itu peluang?','Perbandingan kejadian yang diinginkan dengan seluruh kemungkinan.'],
+ ['Berapa 3/4 + 1/4?','Hasilnya 1.'],
+ ['Jika x+5=12, berapa x?','x = 7.']
+];
+
+let index=0;
+let flipped=false;
+
+function draw(){
+ document.getElementById('flashcard').innerText=
+ flipped?cards[index][1]:cards[index][0];
+}
+
+function flip(){
+ flipped=!flipped;
+ draw();
+}
+
+function next(){
+ index=(index+1)%cards.length;
+ flipped=false;
+ draw();
+}
+
+function prev(){
+ index=(index-1+cards.length)%cards.length;
+ flipped=false;
+ draw();
+}
+
+draw();
+
+// TIMER
+
+let remaining=1500;
+let timer=null;
+
+function display(){
+ let m=Math.floor(remaining/60);
+ let s=remaining%60;
+
+ document.getElementById('clock').innerText=
+ String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+
+function setTime(m){
+ clearInterval(timer);
+ timer=null;
+ remaining=m*60;
+ display();
+}
+
+function startTimer(){
+ if(timer)return;
+
+ timer=setInterval(()=>{
+ remaining--;
+ display();
+
+ if(remaining<=0){
+ clearInterval(timer);
+ timer=null;
+ award();
+ alert('Study session complete! +10 XP 🌷');
+ }
+ },1000);
+}
+
+function pauseTimer(){
+ clearInterval(timer);
+ timer=null;
+}
+
+function resetTimer(){
+ pauseTimer();
+ remaining=1500;
+ display();
+}
+
+// REMINDER
+
+function setReminder(){
+ let t=document.getElementById('reminderTime').value;
+
+ if(!t)return alert('Choose a time first!');
+
+ localStorage.setItem('reminder',t);
+
+ document.getElementById('reminderMsg').innerText=
+ 'Reminder saved for '+t+' 🌷';
+
+ if('Notification' in window){
+ Notification.requestPermission();
+ }
+}
+
+setInterval(()=>{
+ let t=localStorage.getItem('reminder');
+ if(!t)return;
+
+ let now=new Date();
+ let current=
+ String(now.getHours()).padStart(2,'0')+':'+
+ String(now.getMinutes()).padStart(2,'0');
+
+ let key=now.toDateString()+current;
+
+ if(current===t && localStorage.getItem('lastReminder')!==key){
+ localStorage.setItem('lastReminder',key);
+
+ if(Notification.permission==='granted'){
+ new Notification('Matcha Study Club 🌷',{
+ body:'Time to study UTBK!'
+ });
+ }else{
+ alert('Time to study UTBK! 🌷');
+ }
+ }
+},20000);
+
+// TRYOUT TRACKER
+
+let tryouts=JSON.parse(localStorage.getItem('tryouts')||'[]');
+
+function renderTryouts(){
+ document.getElementById('tryList').innerHTML='';
+
+ tryouts.forEach(t=>{
+ let li=document.createElement('li');
+ li.textContent=t.date+' — '+t.name;
+ document.getElementById('tryList').appendChild(li);
+ });
+}
+
+function addTryout(){
+ let date=document.getElementById('tryDate').value;
+ let name=document.getElementById('tryName').value;
+
+ if(!date||!name)return alert('Complete both fields!');
+
+ tryouts.push({date,name});
+
+ localStorage.setItem('tryouts',JSON.stringify(tryouts));
+
+ renderTryouts();
+}
+
+renderTryouts();
+
+</script>
+</body>
+</html>

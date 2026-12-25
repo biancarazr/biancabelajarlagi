@@ -320,7 +320,127 @@ body {
   border-radius: 25px;
   box-shadow: 0 8px 25px rgba(180, 120, 150, 0.08);
 }
-  
+
+  /* BIANCA GAPYEAR PROGRESS */
+
+.gapyear-card {
+  overflow: hidden;
+  border-radius: 25px;
+  margin: 18px 0;
+  background: #fffaf2;
+  border: 2px solid #ead8d5;
+  box-shadow: 0 9px 25px rgba(117,91,91,.12);
+  color: #65545a;
+}
+
+.gapyear-card-top {
+  padding: 25px 22px;
+  text-align: center;
+  color: #76545e;
+  background:
+    radial-gradient(circle at 12% 20%, #fff8 0 4px, transparent 5px),
+    linear-gradient(135deg,#f7dce5,#f5e9d8 55%,#dce8d2);
+}
+
+.gapyear-card-top span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 900;
+}
+
+.gapyear-card-top h2 {
+  font-family: 'Fredoka','Quicksand',sans-serif;
+  font-size: clamp(24px,4vw,34px);
+  margin: 14px 0 5px;
+  color: #76545e;
+}
+
+.gapyear-card-top p {
+  font-size: 12px;
+  margin: 0;
+}
+
+.gapyear-decoration {
+  font-size: 23px;
+  margin-top: 15px;
+  letter-spacing: 5px;
+}
+
+.gapyear-card-body {
+  padding: 18px;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+
+.report-block {
+  background: #fff;
+  border: 1px dashed #e7cbd2;
+  border-radius: 16px;
+  padding: 14px;
+  min-width: 0;
+}
+
+.report-block h3 {
+  font-family: 'Fredoka','Quicksand',sans-serif;
+  color: #71845f;
+  font-size: 15px;
+  margin: 0 0 9px;
+}
+
+.report-block p,
+.report-block div {
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+
+.tomorrow-block {
+  background: #edf2e5;
+  border-color: #cbd8bc;
+}
+
+.gapyear-card-bottom {
+  text-align: center;
+  padding: 17px;
+  background: #f8e5eb;
+  color: #795b62;
+}
+
+.gapyear-card-bottom h3 {
+  font-family: 'Fredoka','Quicksand',sans-serif;
+  margin: 0 0 5px;
+  font-size: 17px;
+}
+
+.gapyear-card-bottom p {
+  font-size: 11px;
+  margin: 0;
+}
+
+.share-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 13px;
+}
+
+.share-note {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+@media(max-width:600px) {
+  .gapyear-card-body {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+}
 </style>
 <style>
 /* STUDY VIBES */
@@ -426,6 +546,7 @@ body {
   <button class="nav-btn" data-page="focus">⏳ Focus Room</button>
   <button class="nav-btn" data-page="vibes">🎧 Study Vibes</button>
   <button class="nav-btn" data-page="planner">🗓️ Study Planner</button>
+  <button class="nav-btn" data-page="report">🍒 Gapyear Progress</button>
   <div class="side-note">🍵 <b>Little reminder:</b><br>a little consistent make a dream come true, make it happen!</div>
 </aside>
 
@@ -769,6 +890,147 @@ body {
   </div>
 </section>
 
+  <section id="report" class="page">
+  <div class="page-heading">
+    <div>
+      <h2>Bianca Gapyear Progress 🍒</h2>
+      <p>Little habits, little struggles, and little steps forward.</p>
+    </div>
+    <span style="font-size:35px">🍵</span>
+  </div>
+
+  <div class="card">
+    <label>Choose your report date</label>
+    <input class="input" type="date" id="reportDate">
+    <p style="font-size:12px;color:var(--muted)">
+      Your daily journal will be saved separately for each date.
+    </p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>🍒 Today's little habits</h3>
+      <p>Small habits that make a big difference!</p>
+
+      <label class="task">
+        <input type="checkbox" id="habitEnglish">
+        <span>🇬🇧 Read an English article</span>
+      </label>
+
+      <label class="task">
+        <input type="checkbox" id="habitIndo">
+        <span>🇮🇩 Read an Indonesian article</span>
+      </label>
+
+      <label class="task">
+        <input type="checkbox" id="habitMath">
+        <span>🔢 Quick math practice</span>
+      </label>
+
+      <label class="task">
+        <input type="checkbox" id="habitStudy">
+        <span>📚 Review or study UTBK materials</span>
+      </label>
+
+      <label class="task">
+        <input type="checkbox" id="habitFlash">
+        <span>🗂️ Review flashcards</span>
+      </label>
+    </div>
+
+    <div class="card">
+      <h3>🌷 Today's reflection</h3>
+
+      <label>What did you accomplish today?</label>
+      <textarea class="input" id="reportAccomplish"
+        placeholder="I managed to..."></textarea>
+
+      <label>What was your biggest struggle today?</label>
+      <textarea class="input" id="reportStruggle"
+        placeholder="I found it difficult to..."></textarea>
+
+      <label>What did you learn from it?</label>
+      <textarea class="input" id="reportLesson"
+        placeholder="I learned that..."></textarea>
+
+      <label>Tomorrow's little plan 🌱</label>
+      <textarea class="input" id="reportTomorrow"
+        placeholder="Tomorrow, I want to..."></textarea>
+
+      <button class="btn" onclick="saveGapyearReport()">
+        Save today's progress 💗
+      </button>
+    </div>
+  </div>
+
+  <div class="gapyear-card" id="gapyearShareCard">
+    <div class="gapyear-card-top">
+      <span>🍒 BIANCA'S LITTLE JOURNAL 🍵</span>
+      <span>✿ DAILY PROGRESS ✿</span>
+      <h2>Bianca Gapyear Progress</h2>
+      <p id="reportCardDate">A little record of today's journey</p>
+      <div class="gapyear-decoration">🍓　🍵　🌷　🍒</div>
+    </div>
+
+    <div class="gapyear-card-body">
+      <div class="report-block">
+        <h3>🌱 Today's little habits</h3>
+        <div id="reportCardHabits"></div>
+      </div>
+
+      <div class="report-block">
+        <h3>📚 Study activities</h3>
+        <div id="reportCardActivities"></div>
+      </div>
+
+      <div class="report-block">
+        <h3>🌷 Today's accomplishments</h3>
+        <p id="reportCardAccomplish">Not written yet.</p>
+      </div>
+
+      <div class="report-block">
+        <h3>🧸 Today's struggles</h3>
+        <p id="reportCardStruggle">Not written yet.</p>
+      </div>
+
+      <div class="report-block">
+        <h3>💌 Little lessons</h3>
+        <p id="reportCardLesson">Not written yet.</p>
+      </div>
+
+      <div class="report-block tomorrow-block">
+        <h3>🌼 Tomorrow's little plan</h3>
+        <p id="reportCardTomorrow">Not written yet.</p>
+      </div>
+    </div>
+
+    <div class="gapyear-card-bottom">
+      <h3>You're growing, slowly but surely. ♡</h3>
+      <p>Made with 🍒, matcha & little dreams.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>💌 Share your little progress</h3>
+    <p>Turn your daily journal into a cute picture to keep or share.</p>
+    <div class="share-buttons">
+      <button class="btn pink" onclick="shareGapyearImage()">
+        🍒 Share progress card
+      </button>
+      <button class="btn cream" onclick="downloadGapyearImage()">
+        📸 Download picture
+      </button>
+      <button class="btn" onclick="shareGapyearWhatsApp()">
+        💬 Share text to WhatsApp
+      </button>
+    </div>
+    <p class="share-note">
+      Tip: If image sharing isn't supported on your device, download the card
+      first, then attach it to your WhatsApp message.
+    </p>
+  </div>
+</section>
+  
 <div class="footer">Made with 🍓, matcha & a little bit of magic · Bianca Study Progress</div>
   <!-- STUDY VIBES -->
 <section id="vibes" class="page">
@@ -875,7 +1137,9 @@ body {
 </div>
 </div>
 
-<script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <script>
 
   const $ = id => document.getElementById(id);
 const getData = (key, fallback) => {
@@ -901,6 +1165,7 @@ function showPage(id) {
   if(id==='math') renderMath();
   if(id==='materials') renderMaterials();
   if(id==='flash') drawCard();
+  if(id==='report') renderGapyearReport();
 }
 document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 
@@ -1812,6 +2077,250 @@ document.getElementById('savePlaylist').addEventListener('click', () => {
 
 renderPlaylists();
 
+  // ===================================
+// BIANCA GAPYEAR PROGRESS
+// ===================================
+
+function getReportDate() {
+  return $('reportDate').value || today();
+}
+
+function getGapyearReports() {
+  return getData('gapyear_reports', {});
+}
+
+function renderGapyearReport() {
+  const date = getReportDate();
+  const reports = getGapyearReports();
+  const report = reports[date] || {};
+
+  $('habitEnglish').checked = !!report.english;
+  $('habitIndo').checked = !!report.indo;
+  $('habitMath').checked = !!report.math;
+  $('habitStudy').checked = !!report.study;
+  $('habitFlash').checked = !!report.flash;
+
+  $('reportAccomplish').value = report.accomplish || '';
+  $('reportStruggle').value = report.struggle || '';
+  $('reportLesson').value = report.lesson || '';
+  $('reportTomorrow').value = report.tomorrow || '';
+
+  updateGapyearCard();
+}
+
+function saveGapyearReport() {
+  const date = getReportDate();
+  const reports = getGapyearReports();
+
+  reports[date] = {
+    english: $('habitEnglish').checked,
+    indo: $('habitIndo').checked,
+    math: $('habitMath').checked,
+    study: $('habitStudy').checked,
+    flash: $('habitFlash').checked,
+    accomplish: $('reportAccomplish').value.trim(),
+    struggle: $('reportStruggle').value.trim(),
+    lesson: $('reportLesson').value.trim(),
+    tomorrow: $('reportTomorrow').value.trim()
+  };
+
+  store('gapyear_reports', reports);
+  updateGapyearCard();
+  alert('Your little progress has been saved! 🍒');
+}
+
+function updateGapyearCard() {
+  const date = getReportDate();
+  const reports = getGapyearReports();
+  const report = reports[date] || {};
+
+  const formattedDate = new Date(date + 'T00:00:00')
+    .toLocaleDateString('id-ID', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    });
+
+  $('reportCardDate').textContent = formattedDate;
+
+  const habits = [
+    ['english', '🇬🇧 English article'],
+    ['indo', '🇮🇩 Indonesian article'],
+    ['math', '🔢 Quick math'],
+    ['study', '📚 UTBK study'],
+    ['flash', '🗂️ Flashcard review']
+  ];
+
+  $('reportCardHabits').innerHTML = habits.map(([key, label]) => {
+    return `<div>${report[key] ? '☑️' : '▫️'} ${label}</div>`;
+  }).join('');
+
+  // Pull saved reading and math activities from the website
+  const readings = getData('reading', [])
+    .filter(item => item.date === date);
+
+  const maths = getData('math', [])
+    .filter(item => item.date === date);
+
+  let activities = [];
+
+  readings.forEach(item => {
+    activities.push('📰 ' + escapeHTML(item.title));
+  });
+
+  maths.forEach(item => {
+    activities.push(
+      '🔢 ' + escapeHTML(item.topic) +
+      ' — ' + escapeHTML(item.amount) + ' questions'
+    );
+  });
+
+  $('reportCardActivities').innerHTML = activities.length
+    ? activities.map(item => `<div>• ${item}</div>`).join('')
+    : 'No reading or math activity recorded yet.';
+
+  $('reportCardAccomplish').textContent =
+    report.accomplish || 'Not written yet.';
+
+  $('reportCardStruggle').textContent =
+    report.struggle || 'Not written yet.';
+
+  $('reportCardLesson').textContent =
+    report.lesson || 'Not written yet.';
+
+  $('reportCardTomorrow').textContent =
+    report.tomorrow || 'Not written yet.';
+}
+
+// Create a shareable image from the colorful report card
+async function createGapyearImage() {
+  if (typeof html2canvas === 'undefined') {
+    alert('Image tool is still loading. Please try again!');
+    return null;
+  }
+
+  const card = $('gapyearShareCard');
+
+  return await html2canvas(card, {
+    scale: 2,
+    backgroundColor: '#fffaf2',
+    useCORS: true
+  });
+}
+
+async function downloadGapyearImage() {
+  const canvas = await createGapyearImage();
+  if (!canvas) return;
+
+  const link = document.createElement('a');
+  link.download = 'bianca-gapyear-progress.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+
+async function shareGapyearImage() {
+  const canvas = await createGapyearImage();
+  if (!canvas) return;
+
+  canvas.toBlob(async blob => {
+    if (!blob) return;
+
+    const file = new File(
+      [blob],
+      'bianca-gapyear-progress.png',
+      { type: 'image/png' }
+    );
+
+    if (navigator.canShare &&
+        navigator.canShare({ files: [file] }) &&
+        navigator.share) {
+      try {
+        await navigator.share({
+          title: 'Bianca Gapyear Progress 🍒',
+          text: 'A little progress from my gapyear journey! 🍵',
+          files: [file]
+        });
+      } catch (error) {
+        if (error.name !== 'AbortError') {
+          alert('Sharing is not available. Try downloading the image instead!');
+        }
+      }
+    } else {
+      await downloadGapyearImage();
+      alert('Your progress card has been downloaded! You can attach it to WhatsApp. 🍒');
+    }
+  }, 'image/png');
+}
+
+function shareGapyearWhatsApp() {
+  const date = getReportDate();
+  const reports = getGapyearReports();
+  const report = reports[date] || {};
+
+  const habits = [
+    report.english && '🇬🇧 English article',
+    report.indo && '🇮🇩 Indonesian article',
+    report.math && '🔢 Quick math',
+    report.study && '📚 UTBK study',
+    report.flash && '🗂️ Flashcard review'
+  ].filter(Boolean);
+
+  const message = [
+    '🍒 BIANCA GAPYEAR PROGRESS 🍵',
+    'A little record of my journey 🌷',
+    '',
+    '📅 ' + date,
+    '',
+    '🌱 TODAY\'S HABITS',
+    habits.length ? habits.join('\n') : 'No habits checked yet.',
+    '',
+    '🌷 ACCOMPLISHMENTS',
+    report.accomplish || '-',
+    '',
+    '🧸 TODAY\'S STRUGGLE',
+    report.struggle || '-',
+    '',
+    '💌 WHAT I LEARNED',
+    report.lesson || '-',
+    '',
+    '🌼 TOMORROW\'S PLAN',
+    report.tomorrow || '-',
+    '',
+    'Little steps, big growth. ♡'
+  ].join('\n');
+
+  window.open(
+    'https://wa.me/?text=' + encodeURIComponent(message),
+    '_blank'
+  );
+}
+
+// Set today's date and load the journal
+$('reportDate').value = today();
+
+$('reportDate').addEventListener('change', renderGapyearReport);
+
+[
+  'habitEnglish',
+  'habitIndo',
+  'habitMath',
+  'habitStudy',
+  'habitFlash'
+].forEach(id => {
+  $(id).addEventListener('change', updateGapyearCard);
+});
+
+[
+  'reportAccomplish',
+  'reportStruggle',
+  'reportLesson',
+  'reportTomorrow'
+].forEach(id => {
+  $(id).addEventListener('input', updateGapyearCard);
+});
+
+renderGapyearReport();
 </script>
 </body>
 </html>
